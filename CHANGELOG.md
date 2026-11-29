@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Removed
+
+- The npm package `@x96x64/his-story` is no longer published, because the maintainer lost access to the npm account
+  that owns it. Version 2.6.0 is its last release. The npm wrapper, its tests and its release job are removed from
+  the repository. The PyPI package `his-story` is unchanged. If you installed the command with npm, run
+  `npm uninstall -g @x96x64/his-story` and then install from PyPI with `pipx install his-story`.
+
 ## [2.6.0] - 2026-11-29
 
 ### Added

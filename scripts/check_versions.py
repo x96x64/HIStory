@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Check that pyproject.toml, npm/package.json and CHANGELOG.md name the same version.
+"""Check that pyproject.toml and CHANGELOG.md name the same version.
 
 Usage: python scripts/check_versions.py [TAG]   (TAG such as v2.4.0 is compared as well)
 """
 
-import json
 import re
 import sys
 import tomllib
@@ -16,7 +15,6 @@ ROOT = Path(__file__).resolve().parent.parent
 def versions() -> dict[str, str]:
     found = {
         "pyproject.toml": tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"],
-        "npm/package.json": json.loads((ROOT / "npm" / "package.json").read_text(encoding="utf-8"))["version"],
     }
     changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
     match = re.search(r"^## \[(\d+\.\d+\.\d+[^\]]*)\]", changelog, re.MULTILINE)
