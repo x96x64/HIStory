@@ -4,15 +4,10 @@ from pathlib import Path
 
 
 def _source_version() -> str:
-    """The version of a copy that is not installed: the npm package or a source tree."""
-    import json
+    """The version of a copy that is not installed: a source tree."""
     import tomllib
 
     parent = Path(__file__).resolve().parent.parent
-    try:
-        return json.loads((parent / "package.json").read_text(encoding="utf-8"))["version"]
-    except (OSError, ValueError, KeyError):
-        pass
     try:
         return tomllib.loads((parent / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
     except (OSError, ValueError, KeyError):
