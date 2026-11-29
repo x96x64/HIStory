@@ -44,21 +44,6 @@ jobs:
       - run: ruff format --check .
       - run: python -m pytest -q
 
-  npm:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.13"
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 20
-      - run: python scripts/check_versions.py
-      - run: npm pack --dry-run
-        working-directory: npm
-      - run: node npm/bin/hist.js --version
-
   commitlint:
     runs-on: ubuntu-latest
     permissions:

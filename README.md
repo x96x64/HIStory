@@ -4,7 +4,6 @@ HIStory (`hist`) rebuilds an Apple Music library on macOS from FLAC downloads, s
 
 [![CI](https://github.com/x96x64/HIStory/actions/workflows/ci.yml/badge.svg)](https://github.com/x96x64/HIStory/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/his-story?label=PyPI)](https://pypi.org/project/his-story/)
-[![npm](https://img.shields.io/npm/v/@x96x64/his-story?label=npm&cacheSeconds=21600)](https://www.npmjs.com/package/@x96x64/his-story)
 [![Python versions](https://img.shields.io/badge/python-3.12%20%7C%203.13%20%7C%203.14-blue)](https://pypi.org/project/his-story/)
 [![License](https://img.shields.io/github/license/x96x64/HIStory)](https://github.com/x96x64/HIStory/blob/main/LICENSE)
 
@@ -50,12 +49,6 @@ Or with `pip`, into the Python environment of your choice:
 
 ```sh
 pip install his-story
-```
-
-Or with npm, from the package `@x96x64/his-story`. The npm package is a thin wrapper that runs the bundled Python code with `python3` (3.12 or newer), so Python must still be installed:
-
-```sh
-npm install -g @x96x64/his-story
 ```
 
 To work on the code, install from a clone of the repository in editable mode:
@@ -160,7 +153,7 @@ The tool itself needs only the Python standard library; the tests use pytest. Af
 
 ## Versioning and Changelog
 
-The project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). The current version is 2.5.1; `hist --version` prints the installed one. The same version is published on PyPI as `his-story` and on npm as `@x96x64/his-story`.
+The project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). The current version is 2.5.1; `hist --version` prints the installed one. The same version is published on PyPI as `his-story`.
 
 Every notable change is recorded in [CHANGELOG.md](CHANGELOG.md), in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format. Read it before upgrading, because changes to the catalog format or to command behavior are listed there.
 
@@ -172,6 +165,6 @@ Please do not report security problems in a public issue. [SECURITY.md](SECURITY
 
 ## License
 
-HIStory is released under the MIT License; the full text is in the [LICENSE](https://github.com/x96x64/HIStory/blob/main/LICENSE) file. The license applies to the code and the documentation in this repository, and to the packages published on PyPI and npm.
+HIStory is released under the MIT License; the full text is in the [LICENSE](https://github.com/x96x64/HIStory/blob/main/LICENSE) file. The license applies to the code and the documentation in this repository, and to the packages published on PyPI.
 
 Copyright is held by the HIStory contributors. Contributions are accepted under the same license.
