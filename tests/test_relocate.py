@@ -163,3 +163,12 @@ def test_rename_keys_handles_quotes_and_other_tables():
     text = '[match.aliases]\n"A \\"q\\"" = "x"\n"B" = "A \\"q\\""\n[other]\n"A \\"q\\"" = 1\n'
     out = relocate.rename_keys(text, "match.aliases", 'A "q"', "C")
     assert out == '[match.aliases]\n"C" = "x"\n"B" = "A \\"q\\""\n[other]\n"A \\"q\\"" = 1\n'
+
+
+def test_relative_normalizes_to_nfc(tmp_path):
+    import unicodedata
+
+    from hist.relocate import relative
+
+    name = unicodedata.normalize("NFD", "ビートルズ/4人はアイドル/01 ヘルプ.m4a")
+    assert relative(str(tmp_path / name), tmp_path) == "ビートルズ/4人はアイドル/01 ヘルプ.m4a"
