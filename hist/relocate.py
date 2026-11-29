@@ -9,6 +9,7 @@ unless the whole album could be matched; the files in the library and the Music 
 
 import os
 import re
+import unicodedata
 from pathlib import Path
 
 from hist import catalog, dates, state
@@ -24,7 +25,7 @@ class RelocateError(CatalogError):
 
 
 def relative(location: str, library: Path) -> str:
-    """location as a path relative to the library with '/' separators, or '' when it is not inside it."""
+    """location as an NFC path relative to the library with '/' separators, or '' when it is not inside it."""
     if not location:
         return ""
     for base, path in ((library, Path(location)), (Path(os.path.realpath(library)), Path(os.path.realpath(location)))):
@@ -33,7 +34,7 @@ def relative(location: str, library: Path) -> str:
         except ValueError:
             continue
         if len(parts) >= 3:  # Artist/Album/file
-            return "/".join(parts)
+            return unicodedata.normalize("NFC", "/".join(parts))
     return ""
 
 
