@@ -15,6 +15,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
+- `hist retag` (and `hist catalog edit --retag`) now writes the tags of an album whose artist, name or titles were
+  changed in the catalog. A file at the path the catalog records for a track is that track; before, such files
+  were matched only by similar names and none of them matched.
 - `hist stop` no longer signals an unrelated process after a crash: a process id in `convert.lock` is trusted only
   while the lock is really held.
 - `hist catalog undo` after a command that created `tracks.json` or `dates.json` now removes that file instead of
