@@ -27,8 +27,6 @@ Use `ruff check --fix .` and `ruff format .` to correct what can be corrected au
 characters. Tests that need `ffmpeg`, `flac`, `exiftool` or `SetFile` skip themselves when the tools are missing, and no test
 touches a real Music app or catalog. Add or update tests for every change.
 
-The npm wrapper in `npm/` is checked by `tests/test_npm.py` when Node.js 18 or newer is installed.
-
 ## Commit Messages
 
 Commits follow [Conventional Commits 1.0](https://www.conventionalcommits.org/en/v1.0.0/):
@@ -68,6 +66,6 @@ CI checks the messages of every pull request with commitlint.
 ## Releases
 
 Maintainers release as described in [docs/releasing.md](docs/releasing.md). In short: bump the version in
-`pyproject.toml` and `npm/package.json`, move the Unreleased entries of the changelog under the new version, commit
+`pyproject.toml`, move the Unreleased entries of the changelog under the new version, commit
 with `chore(release): X.Y.Z`, tag `vX.Y.Z` and push the tag. The release workflow tests, builds and publishes to PyPI
-and npm and creates the GitHub Release.
+and creates the GitHub Release.
