@@ -634,6 +634,36 @@ def cmd_retag(args, cfg) -> int:
     )
 
 
+def cmd_relocate(args, cfg) -> int:
+    proc.require_macos("hist relocate")
+    from hist import relocate
+    from hist.music_app import MusicApp
+
+    with writer_lock(cfg):
+        done = relocate.run(cfg, MusicApp(), args.album, args.renamed_from, args.apply, args.exact)
+    if args.json:
+        emit_json(done)
+        return EXIT_OK
+    log.info(f"{done['album']}: {len(done['files'])} files {'moved' if args.apply else 'would change'}")
+    for item in done["files"]:
+        log.info(f"  {item['from']} -> {item['to']}")
+    for old, new in done["folders"].items():
+        log.info(f"  folder {old} -> {new}")
+    for kind in ("removed", "added"):
+        for path in done["dates"].get(kind, []):
+            log.info(f"  dates.json {kind}: {path}")
+    if done["config"]:
+        log.info(f"  config.toml: the name {done['renamed_from']} becomes {done['album']}")
+    for name in done["progress"]:
+        log.info(f"  state {name}.json is updated")
+    if not args.apply:
+        log.info("Nothing was written. Add --apply to write these changes.")
+    else:
+        log.info("The previous files are kept in state/backups. The library and the Music app were not changed.")
+        hint("hist verify --music   (checks the library against the catalog)")
+    return EXIT_OK
+
+
 def cmd_refresh(args, cfg) -> int:
     proc.require_macos("hist refresh")
     from hist.music_app import MusicApp
@@ -832,6 +862,13 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--fields", metavar="LIST", help="only these tags, e.g. Genre,Composer")
     p.add_argument("--prune", action="store_true", help="also remove tags the catalog does not have")
     p.add_argument("--list-unmatched", dest="verbose_list", action="store_true", help="list files without a match")
+
+    p = add("relocate", cmd_relocate, "update the catalog to the files' new places after the Music app moved them")
+    p.add_argument("album", help="text contained in the album name")
+    p.add_argument("--exact", action="store_true", help="ALBUM is the album's exact name, not text it contains")
+    p.add_argument("--renamed-from", metavar="OLDNAME", help="the album's name before it was renamed in the catalog")
+    p.add_argument("--apply", action="store_true", help="write the changes (default: only show them)")
+    p.add_argument("--json", action="store_true", help="print JSON instead of text")
 
     p = add("refresh", cmd_refresh, "make the Music app re-read the files of an album")
     p.add_argument("album", help="text contained in the album name")
