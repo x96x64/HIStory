@@ -1,5 +1,7 @@
 """Writing the catalog's tags back into existing M4A files (for files converted before a catalog change)."""
 
+import os
+import unicodedata
 from collections import defaultdict
 from pathlib import Path
 
@@ -17,6 +19,37 @@ def snapshot(config: Config, found: list) -> Path:
     return dest
 
 
+def path_key(path: str) -> str:
+    return unicodedata.normalize("NFC", os.path.realpath(path))
+
+
+def pair_by_path(saved: list, current: list):
+    """matching.pair_tracks, after first pairing each file with the catalog track recorded at the same path.
+
+    The catalog records where each file is, so a file at a recorded path is that track even when the catalog's
+    album, artist or title no longer resemble the file's old tags (after 'hist catalog edit' renamed them).
+    """
+    by_path = {}
+    for si, s in enumerate(saved):
+        by_path.setdefault(path_key(s.path), []).append(si)
+    pairs, rest_c = [], []
+    taken = set()
+    for ci, c in enumerate(current):
+        found = by_path.get(path_key(c.path), [])
+        if len(found) == 1 and found[0] not in taken:
+            taken.add(found[0])
+            pairs.append((ci, found[0]))
+        else:
+            rest_c.append(ci)
+    rest_s = [si for si in range(len(saved)) if si not in taken]
+    sub_pairs, sub_unmatched, sub_number = matching.pair_tracks(
+        [saved[i] for i in rest_s], [current[i] for i in rest_c], "similarity", 0.9, 0.85, True
+    )
+    pairs += [(rest_c[ci], rest_s[si]) for ci, si in sub_pairs]
+    number_only = {(rest_c[ci], rest_s[si]) for ci, si in sub_number}
+    return pairs, sub_unmatched, number_only
+
+
 def run(config: Config, roots: list, apply: bool, fields: str, prune: bool, verbose: bool) -> int:
     saved = catalog.load(config)
     found = tags.find_tracks(roots, "m4a")
@@ -24,7 +57,7 @@ def run(config: Config, roots: list, apply: bool, fields: str, prune: bool, verb
         log.info("No M4A files found.")
         return 0
     current = tags.read_tracks(found)
-    pairs, unmatched, number_only = matching.pair_tracks(saved, current, "similarity", 0.9, 0.85, True)
+    pairs, unmatched, number_only = pair_by_path(saved, current)
     wanted = {f.strip().lower() for f in fields.split(",") if f.strip()} if fields else set()
     matches, identical, skipped = [], 0, defaultdict(int)
     for ci, si in pairs:
