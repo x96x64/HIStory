@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- `hist relocate ALBUM` brings the catalog to the new places of an album's files after the Music app moved them: the
+  `file` of its tracks, the paths in `dates.json`, and the folder in `state/added.json`. `--renamed-from OLDNAME`
+  also renames the album in `config.toml` (`[match.aliases]`, `[match.renumber]`) and in the progress records. It
+  shows the changes unless `--apply` is given, and writes nothing when a track cannot be matched.
+
 ### Fixed
 
 - `hist stop` no longer signals an unrelated process after a crash: a process id in `convert.lock` is trusted only
