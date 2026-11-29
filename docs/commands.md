@@ -254,6 +254,21 @@ current tags to `state/backups/`, then write the catalog's tags. Writing changes
 **Writes to Music.** Make the Music app re-read the files of an album (tags, cover and file names). No entry is
 added or removed.
 
+### hist relocate ALBUM [--exact] [--renamed-from OLDNAME] [--apply] [--json]
+
+**Reads from Music.** After the Music app moved an album's files to new folders and names (for example after
+'Organize Media Folder' following a change of tags), bring hist's records to the new places. The Music app's
+locations of ALBUM (its name as the catalog now has it) are paired with the catalog's tracks by disc and track
+number. Then `file` of each track in `tracks.json`, the album and artist paths in `dates.json`, and the `folder`
+of the records in `state/added.json` are updated. An artist entry of `dates.json` that another album still uses is
+copied, not moved. With `--renamed-from`, the album's old name is replaced by the new one as a key of
+`[match.aliases]` and as the name of `[match.renumber."..."]` in `config.toml`, and in `state/converted.json` and
+`state/added.json`; the values of `[match.aliases]` name the download and stay as they are. Without `--apply` the
+changes are only shown. The command fails and writes nothing when a track has no counterpart, or when a location is
+not inside the library. Changed files are kept in `state/backups/` (`hist catalog undo` restores `tracks.json` and
+`dates.json` only). The library and the Music app are not changed. `--exact` and `--json` work as in the other
+commands.
+
 ### hist evacuate [--album TEXT] [--dry-run]
 
 **Writes to Music.** Move the library folders of the catalog's albums to the `evacuation` folder, then remove
