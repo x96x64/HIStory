@@ -82,8 +82,9 @@ class MusicApp:
     """The Music app, through osascript."""
 
     def osa(self, script: str, *argv: str, timeout: int = 900) -> str:
+        # "--" ends the options, so a value such as "-eX" is a script argument and never an osascript option.
         try:
-            done = proc.run(["osascript", "-e", script, *argv], text=True, timeout=timeout)
+            done = proc.run(["osascript", "-e", script, "--", *argv], text=True, timeout=timeout)
         except subprocess.TimeoutExpired:
             raise MusicError("the Music app did not answer in time (is a permission prompt waiting?)") from None
         if done.returncode != 0:

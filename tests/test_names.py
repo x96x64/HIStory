@@ -86,3 +86,17 @@ def test_a_quit_music_app_gives_a_clear_error(monkeypatch):
     )
     with pytest.raises(music_app.MusicError, match="was quit"):
         music_app.MusicApp().tracks("Album")
+
+
+def test_osascript_values_follow_an_option_terminator(monkeypatch):
+    monkeypatch.undo()
+    seen = []
+
+    def run(cmd, **k):
+        seen.append(cmd)
+        return subprocess.CompletedProcess(cmd, 0, "", "")
+
+    monkeypatch.setattr(proc, "run", run)
+    music_app.MusicApp().osa("on run argv\nend run", "-eX", "--", "-l")
+    assert seen[0][:4] == ["osascript", "-e", "on run argv\nend run", "--"]
+    assert seen[0][4:] == ["-eX", "--", "-l"]
