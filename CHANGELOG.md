@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Security
+
+- A `tracks.json` whose blob digest is not 64 lower-case hexadecimal digits, or whose `file` is empty, absolute or
+  contains a `..` part, is now rejected with the error code `catalog` when it is loaded, and `hist catalog check`
+  reports it. Before, such a file could make `hist retag` read a file outside `covers/`, make removing an album delete
+  one, or make a command touch a file outside the library.
+
 ### Removed
 
 - The npm package `@x96x64/his-story` is no longer published, because the maintainer lost access to the npm account

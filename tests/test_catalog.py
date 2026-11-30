@@ -228,3 +228,23 @@ def test_a_non_numeric_track_number_in_another_album_does_not_block_edits(tmp_pa
     (tmp_path / "home" / "tracks.json").write_text(json.dumps({"format": 2, "tracks": [vinyl, other]}))
     assert main(["catalog", "set", "Other", "Genre", "Soul"]) == 0
     assert main(["catalog", "set", "Vinyl", "Genre", "Soul", "--track", "1"]) == 1
+
+
+@pytest.mark.parametrize(
+    ("change", "message"),
+    [
+        (lambda r: r["blobs"].update({"ItemList:CoverArt": ["../../.ssh/id_rsa"]}), "digest"),
+        (lambda r: r["blobs"].update({"ItemList:CoverArt": ["A" * 64]}), "digest"),
+        (lambda r: r.update({"file": "../outside/x.m4a"}), "'file'"),
+        (lambda r: r.update({"file": "A/../../x.m4a"}), "'file'"),
+        (lambda r: r.update({"file": "/etc/passwd"}), "'file'"),
+        (lambda r: r.update({"file": ""}), "'file'"),
+    ],
+)
+def test_a_crafted_record_is_rejected_on_load_and_reported_by_check(env, change, message):
+    bad = record("One", 1)
+    change(bad)
+    write_records(env, [bad])
+    with pytest.raises(catalog.CatalogError, match=message):
+        catalog.load(env.config())
+    assert any(message in p for p in catalog.check(env.config()))
