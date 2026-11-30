@@ -9,7 +9,7 @@ import hashlib
 import json
 import os
 import re
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 from hist import dates, matching, proc, state, tags
 from hist.config import Config
@@ -41,6 +41,9 @@ def check_record(record: object, where: str) -> None:
     if not isinstance(record.get("file"), str):
         raise CatalogError(f"{where}: 'file' must be a string")
     where = f"{where} ({record['file']})"
+    file = PurePosixPath(record["file"])
+    if not record["file"] or file.is_absolute() or os.path.isabs(record["file"]) or ".." in file.parts:
+        raise CatalogError(f"{where}: 'file' must be a relative path inside the library without '..'")
     tag_values = record.get("tags")
     if not isinstance(tag_values, dict) or not all(isinstance(v, str) for v in tag_values.values()):
         raise CatalogError(f"{where}: 'tags' must be an object of strings")
@@ -49,6 +52,8 @@ def check_record(record: object, where: str) -> None:
         isinstance(v, list) and all(isinstance(h, str) for h in v) for v in blobs.values()
     ):
         raise CatalogError(f"{where}: 'blobs' must be an object of lists of digests")
+    if not all(state.COVER_NAME.fullmatch(h) for v in blobs.values() for h in v):
+        raise CatalogError(f"{where}: every blob digest must be 64 lower-case hexadecimal digits")
 
 
 def parse_records(path: Path) -> list[dict]:
