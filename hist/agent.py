@@ -222,6 +222,14 @@ def agents_md(repository: bool = False) -> str:
                     'a `Co-authored-by` trailer, and merge such pull requests with "Rebase and merge" so that '
                     "the authors are kept. Check with `git log --format='%an <%ae> | %cn <%ce>'`. This rule does "
                     "not apply to other contributors, who author their own commits.",
+                    'Removing the maintainer from the contributors: never merge with "Create a merge commit" or '
+                    '"Squash and merge", which make the maintainer the author on `main`. If such a commit lands, '
+                    "rewrite it with the authors above and force-push `main`. The contributor list in the sidebar "
+                    "of the repository page is cached by GitHub and a force push does not refresh it: when "
+                    "`gh api repos/x96x64/HIStory/contributors` no longer lists x96x64 but the page still does, "
+                    "push a new commit to `main`, then switch the default branch to another branch and back to "
+                    "`main` (`gh api -X PATCH repos/x96x64/HIStory -f default_branch=...`) so that GitHub "
+                    "recomputes the list.",
                     "Once a version is released (tagged), its `CHANGELOG.md` section and its GitHub release "
                     "notes are never edited again; put corrections into the notes of a later version.",
                 ]
