@@ -8,6 +8,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Security
 
+- `dates.json` entries are now checked when the file is read: a path that is absolute, has an empty, `.` or `..` part,
+  or does not fit its kind (`Artist` or `Artist/Album`) is an error with the code `dates`. Before, only `hist dates
+  set` checked this, so a hand-edited file could make `hist dates apply` change dates outside the library.
 - Values that hist passes to the Music app through `osascript` (album names, album artists, track ids) can no longer
   be read as `osascript` options: they now follow a `--` separator.
 - A `tracks.json` whose blob digest is not 64 lower-case hexadecimal digits, or whose `file` is empty, absolute or
