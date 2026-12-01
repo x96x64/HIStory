@@ -35,6 +35,7 @@ def entries(path: Path) -> list:
         if not isinstance(e.get("path"), str) or not isinstance(e.get("date"), str):
             raise DatesError(f"{path.name}: entry {i} needs a text 'path' and a text 'date'")
         try:
+            kind_of(e["path"], e["kind"])
             day = parse_date(e["date"])
         except DatesError as error:
             raise DatesError(f"{path.name}: {e['path']}: {error}") from None
