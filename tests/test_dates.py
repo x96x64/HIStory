@@ -96,3 +96,24 @@ def test_commands_touch_each_item_once(tmp_path):
     assert [c[0] for c in cmds] == ["touch", "SetFile"]
     assert cmds[0][3:] == [str(tmp_path / "A" / "B" / "1.m4a"), str(tmp_path / "A" / "B")]
     assert dates.commands(entry("artist", "A", "1977-01-02"), tmp_path)[0][3:] == [str(tmp_path / "A")]
+
+
+@pytest.mark.parametrize(
+    ("kind", "path"),
+    [
+        ("album", "/etc/Album"),
+        ("artist", "/tmp"),
+        ("album", "../Album"),
+        ("artist", ".."),
+        ("album", "Artist/../.."),
+        ("album", "Artist//Album"),
+        ("artist", "."),
+        ("artist", ""),
+        ("album", "Artist"),
+    ],
+)
+def test_entries_refuse_paths_outside_the_library(tmp_path, kind, path):
+    f = tmp_path / "dates.json"
+    f.write_text(json.dumps({"entries": [{"kind": kind, "path": path, "date": "2000-01-01"}]}))
+    with pytest.raises(dates.DatesError):
+        dates.entries(f)
