@@ -44,6 +44,9 @@ feat(config)!: rename the library key
 
 CI checks the messages of every pull request with commitlint.
 
+Commit under your own name. Only the maintainer's own work done with Claude is committed with Claude as the author
+and the maintainer as the committer; `AGENTS.md` describes that rule.
+
 ## Branches and Pull Requests
 
 1. Create a branch from `main`, for example `feat/catalog-cover`.
