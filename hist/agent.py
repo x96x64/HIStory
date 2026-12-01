@@ -212,6 +212,16 @@ def agents_md(repository: bool = False) -> str:
                     "`**Full Changelog**: <compare URL>` line; `scripts/release_notes.py VERSION` prints them. "
                     "Write the notes of each version as completely and in as much detail as possible: every "
                     "user-visible change in its category, and for a breaking change what to run to migrate.",
+                    "Attribution of maintainer commits made with Claude: when the maintainer (x96x64) develops "
+                    "with Claude, the author of every commit is `Claude <noreply@anthropic.com>` and the committer "
+                    "is the maintainer, `x96x64 <284582852+x96x64@users.noreply.github.com>`, so that GitHub lists "
+                    'only Claude among the contributors. Commit with `--author="Claude <noreply@anthropic.com>"`; '
+                    "where the local Git identity is not the maintainer's (for example in a cloud session), also "
+                    "set `GIT_COMMITTER_NAME=x96x64` and "
+                    "`GIT_COMMITTER_EMAIL=284582852+x96x64@users.noreply.github.com`. Never name the maintainer in "
+                    'a `Co-authored-by` trailer, and merge such pull requests with "Rebase and merge" so that '
+                    "the authors are kept. Check with `git log --format='%an <%ae> | %cn <%ce>'`. This rule does "
+                    "not apply to other contributors, who author their own commits.",
                     "Once a version is released (tagged), its `CHANGELOG.md` section and its GitHub release "
                     "notes are never edited again; put corrections into the notes of a later version.",
                 ]
