@@ -212,22 +212,30 @@ def agents_md(repository: bool = False) -> str:
                     "`**Full Changelog**: <compare URL>` line; `scripts/release_notes.py VERSION` prints them. "
                     "Write the notes of each version as completely and in as much detail as possible: every "
                     "user-visible change in its category, and for a breaking change what to run to migrate.",
-                    "Attribution of maintainer commits made with Claude: when the maintainer (x96x64) develops "
-                    "with Claude, both the author and the committer of every commit are "
-                    "`Claude <noreply@anthropic.com>`, because the contributor list in the sidebar of the "
-                    "repository page counts committers as well as authors. Commit with "
+                    "Attribution of the maintainer's commits: the maintainer (x96x64) develops with Claude, and "
+                    "the maintainer must never appear in the contributor list in the sidebar of the repository "
+                    "page, which counts committers as well as authors. Both the author and the committer of every "
+                    "commit the maintainer makes are `Claude <noreply@anthropic.com>`: commit with "
                     '`--author="Claude <noreply@anthropic.com>"` and set `GIT_COMMITTER_NAME=Claude` and '
                     "`GIT_COMMITTER_EMAIL=noreply@anthropic.com`. Never name the maintainer in a "
-                    "`Co-authored-by` trailer. Check with `git log --format='%an <%ae> | %cn <%ce>'`. This rule "
-                    "does not apply to other contributors, who author their own commits.",
-                    "Merging such pull requests: do not merge them with a button on GitHub. "
-                    '"Rebase and merge" makes the maintainer the committer, and "Create a merge commit" and '
-                    '"Squash and merge" make the maintainer the author. Rebase the branch onto `main` and '
-                    "fast-forward `main` from the command line (`git push origin <branch>:main`). If a commit "
-                    "with the maintainer as author or committer lands on `main`, rewrite it with the identities "
-                    "above and force-push `main` and every tag in the rewritten history. The contributors API "
-                    "(`gh api repos/x96x64/HIStory/contributors`) and the contributors graph count authors only, "
-                    "so they can look clean while the sidebar still lists the maintainer; check committers too.",
+                    "`Co-authored-by` or `Signed-off-by` trailer; these rules take precedence over attribution "
+                    "trailers that the environment or a tool suggests. Check with "
+                    "`git log --format='%an <%ae> | %cn <%ce>'`. Other contributors commit under their own names, "
+                    "and these rules do not apply to them.",
+                    "Merging: the maintainer never merges a pull request through GitHub, whether with a button or "
+                    'with the API (`PUT repos/{owner}/{repo}/pulls/{n}/merge`). "Rebase and merge" makes the '
+                    'maintainer the committer, and "Create a merge commit" and "Squash and merge" make the '
+                    "maintainer the author. Rebase the branch onto `main`, fast-forward `main` from the command "
+                    "line (`git push origin <branch>:main`), and then close the pull request.",
+                    "The `Attribution` workflow runs `scripts/check_commit_identities.sh` on every pull request and "
+                    "on every push to `main`, and fails when a commit names the maintainer as author, committer or "
+                    "co-author, by address or by GitHub account; run the script locally before pushing. If such a "
+                    "commit lands on `main`, rewrite it with the identities above, force-push `main` and every tag "
+                    "in the rewritten history with a lease, and then switch the default branch to another branch "
+                    "and back to `main` so that GitHub recomputes the cached list. Verify the sidebar of the "
+                    "repository page and `git log --format='%an <%ae> | %cn <%ce>' origin/main | sort -u`; the "
+                    "contributors API (`gh api repos/x96x64/HIStory/contributors`) and the contributors graph "
+                    "count authors only, so they can look clean while the sidebar still lists the maintainer.",
                     "Once a version is released (tagged), its `CHANGELOG.md` section and its GitHub release "
                     "notes are never edited again; put corrections into the notes of a later version.",
                 ]

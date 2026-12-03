@@ -1,8 +1,9 @@
 name: Attribution
 
-# Fails when a commit names anyone other than Claude or Dependabot as author, committer or co-author, so that the
-# contributor list shows only claude and dependabot[bot]. On main it checks the whole history, which also catches
-# commits that GitHub creates when a pull request is merged with a button or with the API.
+# Fails when a commit names the maintainer as author, committer or co-author, by address or by GitHub account, so that
+# the maintainer never appears in the contributor list. Commits of other contributors are not restricted. On main it
+# checks the whole history, which also catches commits that GitHub creates when a pull request is merged with a
+# button or with the API.
 
 on:
   push:
@@ -17,6 +18,8 @@ jobs:
     name: Commit identities
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
