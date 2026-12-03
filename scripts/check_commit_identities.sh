@@ -18,7 +18,10 @@ report() {
   failures=$((failures + 1))
 }
 
-mapfile -t commits < <(git rev-list "${@:-HEAD}")
+# A failing rev-list must stop the script instead of leaving an empty list that would pass.
+revisions=$(git rev-list "${@:-HEAD}")
+mapfile -t commits <<<"$revisions"
+[[ -z "${commits[0]}" ]] && commits=()
 
 for sha in "${commits[@]}"; do
   while IFS=$'\t' read -r role email; do
