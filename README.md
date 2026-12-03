@@ -24,7 +24,7 @@ The conversion is lossless and verified. Each M4A must decode to exactly the sam
 - `hist watch` converts downloads as they complete, checks the albums you add, and ends by itself when every album is converted and in the library. It can be stopped safely at any time with Ctrl-C or `hist stop`.
 - `hist retag` writes changed catalog tags back into existing M4A files, saving the previous tags first.
 - Machine-readable output with `--json` on the read commands, a batch editor with `--dry-run`, and a built-in guide for AI agents (`hist agent-help`).
-- Safe by construction: every change to the catalog keeps a backup, and writers take a lock so that two processes never write the catalog at once.
+- Every change to the catalog keeps a backup, and writers take a lock so that two processes never write the catalog at once.
 - No third-party Python dependencies: the tool uses only the Python standard library and calls the external programs listed below.
 
 ## Requirements
