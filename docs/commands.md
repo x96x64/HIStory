@@ -63,7 +63,7 @@ with the command that installs it, for example `brew install ffmpeg`. With `--js
 
 Print one line per album, oldest release first: in the library, converted and ready to add, ready to convert, or
 what it is waiting for. With `--music`, also count each album's tracks in the Music app (macOS only). With
-`--json`, print `{"total", "albums": [...]}`.
+`--json`, print `{"albums": [...], "summary": {...}, "total"}`.
 
 ### hist convert [--only TEXT] [--keep-flac] [--source DIR]... [--dry-run]
 
@@ -311,8 +311,8 @@ and DiskNumber cannot be removed; Comment and Encoder are never stored.
 
 ## JSON OUTPUT
 
-With `--json`, `catalog list`, `show`, `edit`, `undo`, `check`, `dates list`, `check`, `set`, `unset`, `status`, `doctor`
-and `verify` print one JSON document on standard output. An error is printed on standard error as
+With `--json`, `catalog list`, `show`, `edit`, `undo`, `check`, `dates list`, `check`, `set`, `unset`, `status`, `doctor`,
+`verify` and `relocate` print one JSON document on standard output. An error is printed on standard error as
 `{"error": {"message": ..., "code": ...}}`, with the same exit status as in text mode. A command-line usage error is reported the same way (code `usage`,
 exit status 2) when `--json` is among the arguments, also when it is abbreviated (for example `--js`), but not
 after a literal `--`. File and input errors (a missing file, a file that is not valid
