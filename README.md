@@ -39,19 +39,19 @@ Run `hist doctor` at any time to see which of these are present on your machine.
 
 ## Installation
 
-Install with `pipx`, which keeps the tool and its environment separate from other Python projects (recommended):
+The recommended installation uses `pipx`, which keeps the tool and its environment separate from other Python projects:
 
 ```sh
 pipx install his-story
 ```
 
-Or with `pip`, into the Python environment of your choice:
+`pip` installs it into the Python environment of your choice:
 
 ```sh
 pip install his-story
 ```
 
-To work on the code, install from a clone of the repository in editable mode:
+For work on the code, an editable install from a clone of the repository is used:
 
 ```sh
 git clone https://github.com/x96x64/HIStory.git
@@ -65,7 +65,7 @@ All four ways install the same command, `hist`. Install the external tools from 
 
 ## Quick Start
 
-Create the catalog folder, check that your machine is ready, and add a first album. A spec file describes the tags of an album (see [docs/catalog-format.md](https://github.com/x96x64/HIStory/blob/main/docs/catalog-format.md)); the folder holds its downloaded FLAC files.
+A first run creates the catalog folder, checks that the machine is ready, and adds an album. A spec file describes the tags of an album (see [docs/catalog-format.md](https://github.com/x96x64/HIStory/blob/main/docs/catalog-format.md)); the folder holds its downloaded FLAC files.
 
 ```sh
 hist init                                   # create an empty catalog (or: hist init --from DIR)
@@ -76,7 +76,7 @@ hist convert                                # convert every complete download
 hist status                                 # see how far each album has come
 ```
 
-Then add the converted albums to the Music app, and let `hist` set their dates and check them:
+After the converted albums are added to the Music app, `hist` sets their dates and checks them:
 
 ```sh
 hist dates apply                            # set the folder and file dates from dates.json
@@ -88,7 +88,7 @@ Instead of running `convert` and `dates apply` by hand, you can leave `hist watc
 
 ## Usage Overview
 
-Every command is described, with all of its options, in [docs/commands.md](https://github.com/x96x64/HIStory/blob/main/docs/commands.md). The commands fall into these groups.
+Every command is described, with all of its options, in [docs/commands.md](https://github.com/x96x64/HIStory/blob/main/docs/commands.md).
 
 | Group | Commands | Purpose |
 | --- | --- | --- |
@@ -113,9 +113,9 @@ Writers take an exclusive lock named "catalog", so a second writer fails at once
 
 ## Using hist with AI Agents
 
-`hist` is designed to be driven by scripts and AI agents as well as by people. The read commands (`catalog list`, `show`, `check`, `dates list`, `dates check`, `status`, `doctor` and `verify`) accept `--json` and print one JSON document on standard output. With `--json`, an error is printed on standard error as `{"error": {"message": ..., "code": ...}}`, and the exit status is the same as in text mode.
+`hist` can be driven by scripts and AI agents as well as by people. The read commands (`catalog list`, `show`, `check`, `dates list`, `dates check`, `status`, `doctor` and `verify`) accept `--json` and print one JSON document on standard output. With `--json`, an error is printed on standard error as `{"error": {"message": ..., "code": ...}}`, and the exit status is the same as in text mode.
 
-Tags are changed with `hist catalog edit`, which reads a JSON array of `set` and `unset` operations from a file or from standard input. Every operation is checked before anything is written, and one invalid operation rejects the whole batch. Always preview first:
+Tags are changed with `hist catalog edit`, which reads a JSON array of `set` and `unset` operations from a file or from standard input. Every operation is checked before anything is written, and one invalid operation rejects the whole batch. A batch is previewed with a dry run before it is applied:
 
 ```sh
 echo '[{"op": "set", "album": "Album Name", "tag": "Genre", "value": "Soul"}]' | hist catalog edit --dry-run
@@ -141,13 +141,13 @@ The catalog folder is chosen in this order: the `--home DIR` option, the `HISTOR
 
 ## Troubleshooting
 
-Start with `hist doctor`, which checks Python, the external tools, the configuration, the catalog, the dates file, the folders and the free disk space, and names the command that installs anything missing. For common errors, the exact messages `hist` prints and how to fix them, see [docs/troubleshooting.md](https://github.com/x96x64/HIStory/blob/main/docs/troubleshooting.md).
+`hist doctor` is the first command to run. It checks Python, the external tools, the configuration, the catalog, the dates file, the folders and the free disk space, and names the command that installs anything missing. For common errors, the exact messages `hist` prints and how to fix them, see [docs/troubleshooting.md](https://github.com/x96x64/HIStory/blob/main/docs/troubleshooting.md).
 
 When a command fails, the message says what to run next. Run it again with `-v` for more detail, and read the log of `hist watch` in `state/logs/watch.log` inside the catalog folder. If the problem persists, open an issue on GitHub and include the output of `hist --version` and `hist doctor`.
 
 ## Development and Contributing
 
-Contributions are welcome. [CONTRIBUTING.md](https://github.com/x96x64/HIStory/blob/main/CONTRIBUTING.md) explains how to set up a development environment, run the tests and submit a pull request, and [CODE_OF_CONDUCT.md](https://github.com/x96x64/HIStory/blob/main/CODE_OF_CONDUCT.md) describes the behavior expected in the project. The repository's [AGENTS.md](https://github.com/x96x64/HIStory/blob/main/AGENTS.md) documents the conventions that AI coding agents and people follow when changing the code.
+[CONTRIBUTING.md](https://github.com/x96x64/HIStory/blob/main/CONTRIBUTING.md) explains how to set up a development environment, run the tests and submit a pull request, and [CODE_OF_CONDUCT.md](https://github.com/x96x64/HIStory/blob/main/CODE_OF_CONDUCT.md) describes the behavior expected in the project. Contributions are welcome. The repository's [AGENTS.md](https://github.com/x96x64/HIStory/blob/main/AGENTS.md) documents the conventions that AI coding agents and people follow when changing the code.
 
 The tool itself needs only the Python standard library; the tests use pytest. After `pip install -e '.[dev]'`, run `python -m pytest -q`, `ruff check .` and `ruff format --check .`. The tests never touch a real Music app or catalog, and tests that need ffmpeg, flac or exiftool skip themselves when those are missing. See CONTRIBUTING.md for the exact commands used by CI. The release process is described in [docs/releasing.md](https://github.com/x96x64/HIStory/blob/main/docs/releasing.md).
 
@@ -159,7 +159,7 @@ Every notable change is recorded in [CHANGELOG.md](CHANGELOG.md), in the [Keep a
 
 ## Security
 
-Please do not report security problems in a public issue. [SECURITY.md](SECURITY.md) describes which versions are supported and how to report a vulnerability privately.
+[SECURITY.md](SECURITY.md) describes which versions are supported and how to report a vulnerability privately. Security problems are not reported in a public issue.
 
 `hist` runs external programs (ffmpeg, flac, exiftool, osascript, SetFile) without a shell and makes no network connections and needs no credentials. It writes only to the catalog folder, the download folders and, when you ask for it, the library folder and the Music app.
 
