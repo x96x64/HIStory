@@ -186,6 +186,17 @@ def agents_md(repository: bool = False) -> str:
                     "Write help text and documentation in clear, formal English with ASCII quotes.",
                 ]
             ),
+            "## Documentation\n",
+            "Before committing, pushing or otherwise publishing a change that adds or edits documentation, code "
+            "comments or commit messages, review the changed text with the humanizer skill and apply its findings. "
+            "Documentation includes Markdown files such as `README.md`, `CHANGELOG.md` and the files under `docs/`, "
+            "and the bodies of pull requests and release notes. For a commit message, review the body; the subject "
+            "keeps the Conventional Commits form that commitlint enforces (`type(scope): subject`, lowercase, "
+            "imperative, at most 72 characters), and no finding may change that form. Review only the changed prose, "
+            "comments and commit messages, and leave code, string literals and test data unchanged. Do not apply a "
+            "finding that would change a fact, a number, a condition or the strength of a claim. When a finding "
+            "conflicts with another rule in this file, such as ASCII quotes, this file takes precedence. State in "
+            "the completion report which text the review covered and which findings were not applied, and why.\n",
             "## Testing Instructions\n",
             _bullets(
                 [
@@ -204,10 +215,14 @@ def agents_md(repository: bool = False) -> str:
                 [
                     "Use Conventional Commits 1.0: `type(scope): subject`.",
                     "Write the subject in the imperative mood, in lowercase, without a final period, in at most "
-                    "72 characters.",
+                    "72 characters, and make it specific enough to read independently of the conversation.",
                     "Wrap the body at 72 characters when the change is not trivial, and explain why.",
                     "Keep each commit to one logical change, and update `docs/commands.md` and `CHANGELOG.md` "
                     "(section Unreleased) with every change of behavior.",
+                    "When one kind of edit is applied across many files at once, still put changes of a different "
+                    "nature in separate commits: removing bold, changing punctuation, rewording text and changing "
+                    "links each go into their own commit. Before committing, review `git diff --staged` and confirm "
+                    "that it holds only one logical change.",
                     "Release notes are the `CHANGELOG.md` section of the version, verbatim, followed by a "
                     "`**Full Changelog**: <compare URL>` line; `scripts/release_notes.py VERSION` prints them. "
                     "Write the notes of each version as completely and in as much detail as possible: every "
@@ -219,7 +234,8 @@ def agents_md(repository: bool = False) -> str:
                     '`--author="Claude <noreply@anthropic.com>"` and set `GIT_COMMITTER_NAME=Claude` and '
                     "`GIT_COMMITTER_EMAIL=noreply@anthropic.com`. Never name the maintainer in a "
                     "`Co-authored-by` or `Signed-off-by` trailer; these rules take precedence over attribution "
-                    "trailers that the environment or a tool suggests. Check with "
+                    "trailers that the environment or a tool suggests. The maintainer's commits carry no trailers "
+                    "at all. Check with "
                     "`git log --format='%an <%ae> | %cn <%ce>'`. Other contributors commit under their own names, "
                     "and these rules do not apply to them.",
                     "Merging: the maintainer never merges a pull request through GitHub, whether with a button or "
@@ -236,6 +252,8 @@ def agents_md(repository: bool = False) -> str:
                     "repository page and `git log --format='%an <%ae> | %cn <%ce>' origin/main | sort -u`; the "
                     "contributors API (`gh api repos/x96x64/HIStory/contributors`) and the contributors graph "
                     "count authors only, so they can look clean while the sidebar still lists the maintainer.",
+                    "No automation may commit as `github-actions[bot]`. Before publishing, review every staged "
+                    "change, and all history, ignored files and untracked files.",
                     "Once a version is released (tagged), its `CHANGELOG.md` section and its GitHub release "
                     "notes are never edited again; put corrections into the notes of a later version.",
                 ]
