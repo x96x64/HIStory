@@ -159,7 +159,7 @@ Every notable change is recorded in [CHANGELOG.md](CHANGELOG.md), in the [Keep a
 
 ## Security
 
-[SECURITY.md](SECURITY.md) describes which versions are supported and how to report a vulnerability privately. Security problems are not reported in a public issue.
+Please do not report security problems in a public issue. [SECURITY.md](SECURITY.md) describes which versions are supported and how to report a vulnerability privately.
 
 `hist` runs external programs (ffmpeg, flac, exiftool, osascript, SetFile) without a shell and makes no network connections and needs no credentials. It writes only to the catalog folder, the download folders and, when you ask for it, the library folder and the Music app.
 
