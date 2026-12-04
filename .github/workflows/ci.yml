@@ -27,6 +27,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
           cache: pip
       # The runner's regional Ubuntu mirror is sometimes very slow: give it a few minutes, then use the main mirror.
+      # The sources read their mirrors from /etc/apt/apt-mirrors.txt, which lists the regional one first.
       - name: Install audio tools
         timeout-minutes: 15
         run: |
@@ -34,7 +35,7 @@ jobs:
           install="sudo apt-get install -y --no-install-recommends $packages"
           if ! { timeout 120 sudo apt-get update && timeout 300 $install; }; then
             sudo sed -i -E 's#https?://[a-z0-9.-]*archive\.ubuntu\.com#http://archive.ubuntu.com#g' \
-              /etc/apt/sources.list.d/*.sources /etc/apt/sources.list 2>/dev/null || true
+              /etc/apt/apt-mirrors.txt /etc/apt/sources.list.d/*.sources /etc/apt/sources.list 2>/dev/null || true
             sudo dpkg --configure -a
             sudo apt-get update
             $install
