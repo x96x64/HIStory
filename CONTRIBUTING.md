@@ -31,7 +31,7 @@ touches a real Music app or catalog. Add or update tests for every change.
 
 Commits follow [Conventional Commits 1.0](https://www.conventionalcommits.org/en/v1.0.0/):
 `type(scope): subject`. The types are `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`,
-`chore` and `revert`. Write the subject in the imperative mood, in lowercase, without a final period. Mark a breaking
+`chore` and `revert`. Write the subject in the imperative mood, in lowercase, without a final period, in at most 72 characters. Mark a breaking
 change with `!` after the type or with a `BREAKING CHANGE:` footer. Examples:
 
 ```text
