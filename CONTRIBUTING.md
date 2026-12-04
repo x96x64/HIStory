@@ -24,8 +24,8 @@ python3 -m venv .venv
 ```
 
 Use `ruff check --fix .` and `ruff format .` to correct what can be corrected automatically. Lines are at most 120
-characters. Tests that need `ffmpeg`, `flac`, `exiftool` or `SetFile` skip themselves when the tools are missing, and no test
-touches a real Music app or catalog. Add or update tests for every change.
+characters. Tests that need `ffmpeg`, `flac`, `exiftool` or `SetFile` skip themselves when the tools are missing, and no
+test touches a real Music app or catalog. Add or update tests for every change.
 
 ## Commit Messages
 
