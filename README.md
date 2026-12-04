@@ -19,7 +19,7 @@ The conversion is lossless and verified. Each M4A must decode to exactly the sam
 
 - A catalog of exact tags in `tracks.json`, edited with `hist catalog` commands: `list`, `show`, `set`, `unset`, `edit`, `cover`, `export`, `add`, `remove`, `undo`, `check` and `import`.
 - Lossless conversion from FLAC to ALAC with ffmpeg, with a sample-by-sample comparison, a duration check and a check that no stray metadata is present.
-- Album folder and file dates set from `dates.json`, with `hist dates` commands to list, set, unset, apply and check them.
+- Album folder and file dates set from `dates.json`, with `hist dates` commands to list, set, unset, apply and check them, or to print the apply step as shell commands.
 - `hist verify` checks the library (and optionally the Music app) against the catalog, including track counts, store purchase data and release order.
 - `hist watch` converts downloads as they complete, checks the albums you add, and ends by itself when every album is converted and in the library. It can be stopped safely at any time with Ctrl-C or `hist stop`.
 - `hist retag` writes changed catalog tags back into existing M4A files, saving the previous tags first.
