@@ -97,7 +97,7 @@ Every command is described, with all of its options, in [docs/commands.md](https
 | Conversion | `convert`, `watch`, `stop`, `status` | Turn downloads into verified ALAC files and follow progress |
 | Dates | `dates list`, `apply`, `check`, `script`, `set`, `unset` | Manage the folder and file dates |
 | Checking | `verify`, `retag`, `refresh` | Compare files with the catalog and repair differences |
-| Music app | `evacuate`, `store-entries` | Remove albums from the Music app so they can be added again |
+| Music app | `evacuate`, `store-entries`, `relocate` | Remove albums from the Music app so they can be added again, and bring hist's records to the new places of an album's files after the Music app moved them |
 
 Global options go before the command: `--home DIR` selects the catalog folder, `-q` prints warnings and errors only, `-v` prints more detail, and `--version` prints the version. Run `hist <command> --help` for the options of one command.
 
