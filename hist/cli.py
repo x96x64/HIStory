@@ -774,7 +774,7 @@ def build_parser() -> argparse.ArgumentParser:
         choices=("album", "artist"),
         help="(set) the entry's kind (default: from the path: Artist is artist, Artist/Album is album)",
     )
-    p.add_argument("--json", action="store_true", help="(list, set, unset) print JSON instead of text")
+    p.add_argument("--json", action="store_true", help="(list, check, set, unset) print JSON instead of text")
     p.add_argument("--only", default="", metavar="TEXT", help="only entries whose path contains TEXT")
     p.add_argument("--dry-run", action="store_true", help="(apply) show what would be set")
 
@@ -794,8 +794,8 @@ def build_parser() -> argparse.ArgumentParser:
     def album_args(a, track=False):
         a.add_argument("--exact", action="store_true", help="ALBUM is the album's exact name, not text it contains")
         if track:
-            a.add_argument("--disc", type=int)
-            a.add_argument("--track", type=int)
+            a.add_argument("--disc", type=int, help="only this disc number")
+            a.add_argument("--track", type=int, help="only this track number")
 
     a = actions.add_parser("list", help="list the albums, oldest release first")
     a.add_argument("--json", action="store_true", help="print JSON instead of text")
@@ -804,13 +804,13 @@ def build_parser() -> argparse.ArgumentParser:
     album_args(a, track=True)
     a.add_argument("--json", action="store_true", help="print every tag of the selected tracks as JSON")
     a = actions.add_parser("set", help="set a tag on an album's tracks (or one track)")
-    a.add_argument("album")
+    a.add_argument("album", help="text contained in the album name")
     a.add_argument("tag", help="tag name, e.g. Genre or ItemList:Genre")
-    a.add_argument("value")
+    a.add_argument("value", help="the new value")
     album_args(a, track=True)
     a = actions.add_parser("unset", help="remove a tag from an album's tracks (or one track)")
-    a.add_argument("album")
-    a.add_argument("tag")
+    a.add_argument("album", help="text contained in the album name")
+    a.add_argument("tag", help="tag name, e.g. Genre or ItemList:Genre")
     album_args(a, track=True)
     a = actions.add_parser("edit", help="apply a JSON array of set and unset operations in one step")
     a.add_argument(
@@ -838,9 +838,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     album_args(a)
     a = actions.add_parser("add", help="add an album from a spec file and its downloaded FLAC folder")
-    a.add_argument("spec")
+    a.add_argument("spec", help="the spec file of the album (see 'catalog export')")
     a.add_argument("--from", dest="source", required=True, metavar="DIR", help="the album's FLAC folder")
-    a.add_argument("--dry-run", action="store_true")
+    a.add_argument("--dry-run", action="store_true", help="show what would be added; write nothing")
     a = actions.add_parser(
         "remove",
         help="remove an album from the catalog (after you removed it from the Music app); the library is not touched",
@@ -876,7 +876,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = add("evacuate", cmd_evacuate, "move albums out of the library and remove their entries, to add them again")
     p.add_argument("--album", metavar="TEXT", help="only albums whose name contains TEXT")
-    p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--dry-run", action="store_true", help="show what would be moved and removed; change nothing")
 
     p = add("store-entries", cmd_store_entries, "list, or delete, the Music app's entries of the store album")
     p.add_argument("--delete", action="store_true", help="delete the entries that still carry purchase data")

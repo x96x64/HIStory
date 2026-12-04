@@ -18,6 +18,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   reports it. Before, such a file could make `hist retag` read a file outside `covers/`, make removing an album delete
   one, or make a command touch a file outside the library.
 
+### Changed
+
+- The help text of `hist dates --json` now names `check` among the commands it applies to. `--disc`, `--track`,
+  `catalog add --dry-run`, `evacuate --dry-run` and the positional arguments of `catalog set`, `unset` and `add` now
+  have a help text.
+
 ### Removed
 
 - The npm package `@x96x64/his-story` is no longer published, because the maintainer lost access to the npm account
