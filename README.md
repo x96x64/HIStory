@@ -61,7 +61,7 @@ python3 -m venv .venv
 .venv/bin/hist --version
 ```
 
-All four ways install the same command, `hist`. Install the external tools from the Requirements section separately.
+All three ways install the same command, `hist`. Install the external tools from the Requirements section separately.
 
 ## Quick Start
 
