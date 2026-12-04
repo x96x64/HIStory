@@ -226,7 +226,8 @@ def agents_md(repository: bool = False) -> str:
                     "Release notes are the `CHANGELOG.md` section of the version, verbatim, followed by a "
                     "`**Full Changelog**: <compare URL>` line; `scripts/release_notes.py VERSION` prints them. "
                     "Write the notes of each version as completely and in as much detail as possible: every "
-                    "user-visible change in its category, and for a breaking change what to run to migrate.",
+                    "user-visible change in its category, and for a breaking change what to run to migrate. "
+                    "Tag each release with an annotated tag whose tagger is `Claude <noreply@anthropic.com>`.",
                     "Attribution of the maintainer's commits: the maintainer (x96x64) develops with Claude, and "
                     "the maintainer must never appear in the contributor list in the sidebar of the repository "
                     "page, which counts committers as well as authors. Both the author and the committer of every "
