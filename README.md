@@ -122,7 +122,7 @@ echo '[{"op": "set", "album": "Album Name", "tag": "Genre", "value": "Soul"}]' |
 echo '[{"op": "set", "album": "Album Name", "tag": "Genre", "value": "Soul"}]' | hist catalog edit --json
 ```
 
-The guide for agents ships inside the tool: `hist agent-help` prints it as Markdown, and `hist agent-help --json` prints it as JSON. It works without a catalog. The same text is the repository's [AGENTS.md](https://github.com/x96x64/HIStory/blob/main/AGENTS.md), and `hist init` writes it into the catalog folder as `AGENTS.md` and `CLAUDE.md`.
+The guide for agents ships inside the tool: `hist agent-help` prints it as Markdown, and `hist agent-help --json` prints it as JSON. It works without a catalog. The repository's [AGENTS.md](https://github.com/x96x64/HIStory/blob/main/AGENTS.md) is rendered from the same guide with sections for working on the code, and `hist init` writes the guide into the catalog folder as `AGENTS.md` and `CLAUDE.md`.
 
 ## Configuration
 
