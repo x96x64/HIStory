@@ -243,6 +243,12 @@ def agents_md(repository: bool = False) -> str:
                     'maintainer the committer, and "Create a merge commit" and "Squash and merge" make the '
                     "maintainer the author. Rebase the branch onto `main`, fast-forward `main` from the command "
                     "line (`git push origin <branch>:main`), and then close the pull request.",
+                    "Dependabot pull requests: their commits have `dependabot[bot]` as the author and GitHub as the "
+                    "committer, and fast-forwarding `main` to them without a rebase puts GitHub on `main` as the "
+                    "committer. Rebase the branch with `GIT_COMMITTER_NAME=Claude "
+                    "GIT_COMMITTER_EMAIL=noreply@anthropic.com git rebase --force-rebase main`, so that the committer"
+                    " becomes `Claude <noreply@anthropic.com>` and the author stays `dependabot[bot]`, then "
+                    "fast-forward `main` and close the pull request as above.",
                     "The `Attribution` workflow runs `scripts/check_commit_identities.sh` on every pull request and "
                     "on every push to `main`, and fails when a commit names the maintainer as author, committer or "
                     "co-author, by address or by GitHub account; run the script locally before pushing. If such a "
