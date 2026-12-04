@@ -122,7 +122,7 @@ Send SIGTERM to a running `watch` or `convert`. Each finishes the album it is wo
 "Nothing is running" when no process holds the lock; a process id left in `convert.lock` after a crash is
 ignored.
 
-### hist dates list | apply | check | script | set | unset [--only TEXT] [--dry-run] [--json]
+### hist dates list | apply | check | script | set | unset [--kind album|artist] [--only TEXT] [--dry-run] [--json]
 
 Folder and file dates in the library, from `dates.json`.
 
@@ -151,7 +151,7 @@ entries.
 
 `--only TEXT` selects entries whose path contains TEXT; the artist entry of each selected album comes along.
 
-### hist verify [--music] [--downloads] [--path DIR]... [--allow-missing] [--no-decode]
+### hist verify [--music] [--downloads] [--path DIR]... [--allow-missing] [--no-decode] [--json]
 
 Check the library's M4A files against the catalog: every track present once, tags and cover equal, no Comment or
 Encoder tag, a disc number on every track, no unexpected metadata, no store purchase data, no download id in a
@@ -171,6 +171,9 @@ file name, every file decodes cleanly, and every album complete. Exits 1 on any 
 
 `--no-decode`
 : Skip decoding every file.
+
+`--json`
+: Print `{"ok": ..., "lines": [...]}` instead of text.
 
 ### hist catalog \<action\>
 
