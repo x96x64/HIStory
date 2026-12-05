@@ -104,6 +104,9 @@ records it as added. An album whose files differ from the catalog is reported an
 the library is forgotten and checked again when it is added again. The log names the next album to add, in release
 order, and says whether it is converted yet.
 
+`hist watch` reads `config.toml` once, when it starts. Stop it and start it again after you change the file, for
+example to add an entry to `[match.aliases]` or `[match.artists]`.
+
 `hist watch` ends by itself, with exit status 0, when every album of the catalog is converted and in the library.
 Lines are also written to `state/logs/watch.log`.
 
