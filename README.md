@@ -69,7 +69,7 @@ All three ways provide the same command, `hist`. Install the external tools from
 
 A first run creates the catalog folder, checks that the machine is ready, and adds an album. A spec file describes the tags of an album (see [docs/catalog-format.md](https://github.com/x96x64/HIStory/blob/main/docs/catalog-format.md)); the folder holds its downloaded FLAC files.
 
-```sh
+```bash
 hist init                                   # create an empty catalog (or: hist init --from DIR)
 hist doctor                                 # check the tools, the configuration and the catalog
 hist catalog add album.json --from ~/Downloads/Album   # add an album from a spec and its FLAC folder
@@ -80,7 +80,7 @@ hist status                                 # see how far each album has come
 
 After the converted albums are added to the Music app, `hist` sets their dates and checks them:
 
-```sh
+```bash
 hist dates apply                            # set the folder and file dates from dates.json
 hist verify                                 # check the library's files against the catalog
 hist verify --music                         # also check the Music app's entries
@@ -119,7 +119,7 @@ Writers take an exclusive lock named "catalog", so a second writer fails at once
 
 Tags are changed with `hist catalog edit`, which reads a JSON array of `set` and `unset` operations from a file or from standard input. Every operation is checked before anything is written, and one invalid operation rejects the whole batch. A batch is previewed with a dry run before it is applied:
 
-```sh
+```bash
 echo '[{"op": "set", "album": "Album Name", "tag": "Genre", "value": "Soul"}]' | hist catalog edit --dry-run
 echo '[{"op": "set", "album": "Album Name", "tag": "Genre", "value": "Soul"}]' | hist catalog edit --json
 ```
