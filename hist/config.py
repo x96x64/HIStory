@@ -63,6 +63,10 @@ min_free_gb = 10
 # [match.aliases]
 # "Album Name in the Catalog" = "Album Name of the Download"
 
+# A download whose artist name differs from the catalog's (for example in another language).
+# [match.artists]
+# "Artist Name in the Catalog" = "Artist Name of the Download"
+
 # A download that is one disc of a larger set, numbered on from the earlier discs.
 # [match.renumber."Album Name in the Catalog"]
 # disc = 1
@@ -93,6 +97,7 @@ class Config:
     store_album: str | None = None
     store_file: str | None = None
     aliases: dict = field(default_factory=dict)
+    artists: dict = field(default_factory=dict)
     renumber: dict = field(default_factory=dict)
 
     @property
@@ -142,7 +147,7 @@ KEYS = {
     "paths": {"downloads", "library", "auto_add", "evacuation"},
     "convert": {"min_free_gb"},
     "store": {"album", "file"},
-    "match": {"aliases", "renumber"},
+    "match": {"aliases", "artists", "renumber"},
 }
 
 
@@ -174,6 +179,9 @@ def check_shape(data: dict) -> None:
     aliases = match.get("aliases", {})
     if not isinstance(aliases, dict) or not all(isinstance(v, str) for v in aliases.values()):
         raise ConfigError("config.toml: [match.aliases] must map album names to texts")
+    artists = match.get("artists", {})
+    if not isinstance(artists, dict) or not all(isinstance(v, str) for v in artists.values()):
+        raise ConfigError("config.toml: [match.artists] must map artist names to texts")
     renumber = match.get("renumber", {})
     if not isinstance(renumber, dict):
         raise ConfigError("config.toml: [match.renumber] must hold one table per album")
@@ -228,5 +236,6 @@ def load(home: Path, downloads_override=None) -> Config:
         store_album=store.get("album"),
         store_file=store.get("file"),
         aliases=dict(match.get("aliases", {})),
+        artists=dict(match.get("artists", {})),
         renumber=renumber,
     )

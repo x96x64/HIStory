@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- `config.toml` accepts a section `[match.artists]` that maps a catalog artist to the artist name of the downloads,
+  for example `"ビートルズ" = "The Beatles"`. Before, a download whose album artist differed from the catalog's was
+  not matched to its album, so `hist convert` and `hist watch` reported the album as not downloaded. The second name is used when a folder is chosen for an
+  album, when a folder is given to another album whose name fits it better, and when outputs of an interrupted run
+  are cleaned up. `hist init` writes the section as a comment.
+
 ### Security
 
 - `dates.json` entries are now checked when the file is read: a path that is absolute, has an empty, `.` or `..` part,

@@ -22,6 +22,8 @@ def load(tmp_path, text):
         "[convert]\nmin_free_gb = true\n",
         "[store]\nalbum = 1\nfile = 2\n",
         "[match]\naliases = 5\n",
+        "[match]\nartists = 5\n",
+        '[match.artists]\n"A" = 1\n',
         '[match.renumber."A"]\ndisc = "x"\noffset = 1\n',
         "[bogus]\nx = 1\n",
         "[paths]\ndownload = []\n",
@@ -69,3 +71,8 @@ def test_doctor_does_not_warn_about_absent_download_folders(tmp_path, capsys):
     assert [c["status"] for c in downloads] == ["ok"]
     assert not any("mora" in c["text"] for c in report["checks"] if c["status"] != "ok")
     assert any("mora" in i and "skipped" in i for i in report["info"])
+
+
+def test_artist_aliases_load(tmp_path):
+    cfg = load(tmp_path, '[match.artists]\n"ビートルズ" = "The Beatles"\n')
+    assert cfg.artists == {"ビートルズ": "The Beatles"}

@@ -91,6 +91,17 @@ def test_alias_and_renumber(env):
     assert sorted(p.name for p in d.glob("*.m4a")) == ["01 Song A (Live).m4a", "02 Song B (Live).m4a"]
 
 
+def test_artist_alias_matches_a_download_named_in_another_language(env):
+    d = env.download("Help!", "Help!", "The Beatles", ["Help!", "Yesterday"])
+    env.add_album(spec("Help!", "ビートルズ", "1965-08-06", ["ヘルプ!", "イエスタデイ"]), d)
+    (d / "garbage.m4a").write_bytes(b"not audio")  # removed only when the folder is known to be the album's
+    assert convert.run_once(env.config(), convert.Options()).converted == 0
+    assert (d / "garbage.m4a").exists() and len(list(d.glob("*.flac"))) == 2
+    cfg = env.config(artists={"ビートルズ": "The Beatles"})
+    assert convert.run_once(cfg, convert.Options()).converted == 1
+    assert sorted(p.name for p in d.glob("*.m4a")) == ["01 ヘルプ!.m4a", "02 イエスタデイ.m4a"]
+
+
 def test_a_folder_of_a_longer_album_name_is_not_taken(env):
     short = env.download("Hits", "Hits", "Band", ["A", "B"], base_freq=500)
     env.add_album(spec("Hits", "Band", "2000-01-01", ["A", "B"]), short)

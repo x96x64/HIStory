@@ -72,8 +72,8 @@ conversion again; files left by an interrupted run are replaced.
 ### A download does not start converting.
 Run `hist status`. A folder is used only when it holds as many FLAC files as the album has tracks, no
 unfinished download files, nothing changed in the last 10 seconds, and every file decodes cleanly. If the album
-name of the download differs from the catalog's, add it to `[match.aliases]`. An album is also skipped while free
-space would fall below `min_free_gb`.
+name of the download differs from the catalog's, add it to `[match.aliases]`; if the artist name differs, add it to
+`[match.artists]`. An album is also skipped while free space would fall below `min_free_gb`.
 
 ### A track was paired with the wrong title.
 Titles that contain one another (versions of one song) can be confused. Check the pairing and the durations with

@@ -38,6 +38,9 @@ file = "Artist/Album Name/01 Song.m4a" # where the Music app keeps it, relative 
 [match.aliases]                        # optional: download album names that differ from the catalog's
 "Album Name in the Catalog" = "Album Name of the Download"
 
+[match.artists]                        # optional: download artist names that differ from the catalog's
+"Artist Name in the Catalog" = "Artist Name of the Download"
+
 [match.renumber."Album Name in the Catalog"]   # optional: a download that is one disc of a larger set
 disc = 1                               # the disc in the catalog
 offset = 88                            # downloaded track number minus catalog track number
@@ -59,7 +62,11 @@ status 2). The same error is reported for an unknown section or key, a value of 
 
 Download folders are matched to catalog albums by album and artist name (one may contain the other) and by the
 number of files. When a folder's album name contains the name of a different album, the album whose name fits
-better wins.
+better wins. `[match.artists]` gives a catalog artist a second name to match, for example when the catalog names
+the artist in Japanese and the download in English (`"ビートルズ" = "The Beatles"`). A key is the album artist as the
+catalog has it, and its value is the album artist (or, when that is missing, the artist) of the downloaded files. The
+names are compared after the same normalization as the catalog's names, so case, width and a leading article do not
+matter. The catalog's own name still matches as well.
 
 The store file is never changed in place: `hist convert` copies it to `state/staging/`, rebuilds its container
 without re-encoding (which drops the purchase data), and writes the catalog's tags.

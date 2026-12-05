@@ -147,12 +147,22 @@ def selected(album: dict, only: str) -> bool:
     return tags.matches_only(only, album["name"])
 
 
+def artist_aliases(config: Config, artist: str) -> list[str]:
+    """The normalized names that [match.artists] gives a download of the catalog artist (its normalized name)."""
+    return [tags.norm(v) for k, v in config.artists.items() if tags.norm(k) == artist]
+
+
+def artist_names(config: Config, artist: str) -> tuple:
+    """The catalog artist's normalized name followed by its aliases from [match.artists]."""
+    return (artist, *artist_aliases(config, artist))
+
+
 def album_state(config: Config, album: dict, folders: list, all_albums: list):
     """(folder, problem): the download folder of the album and why it cannot be processed now (None if it can)."""
     alias = config.aliases.get(album["name"])
     if alias:
         album = {**album, "key": (tags.norm(alias), album["key"][1])}
-    folder, why = matching.pick_folder(album, folders, 0.9)
+    folder, why = matching.pick_folder(album, folders, 0.9, artist_aliases(config, album["key"][1]))
     if folder is not None:
         # a folder that fits another album better belongs to that one (a short name inside a longer one)
         mine = tags.similarity(folder.album, album["key"][0], "substring")
@@ -161,7 +171,7 @@ def album_state(config: Config, album: dict, folders: list, all_albums: list):
                 other["name"] != album["name"]
                 and other["key"] != album["key"]
                 and tags.similarity(folder.album, other["key"][0], "substring") > mine + 0.005
-                and tags.similarity(folder.artist, other["key"][1], "substring") >= 0.9
+                and matching.artist_similarity(folder.artist, artist_names(config, other["key"][1])) >= 0.9
             ):
                 return None, f"{folder.path} belongs to the better-matching album {other['name']}"
     if folder is None:
@@ -225,7 +235,10 @@ def remove_stale_outputs(config: Config, all_albums: list, done: set, only: str)
                     a
                     for a in all_albums
                     if tags.similarity(tags.norm(tags.pick(first.tags, "album")), a["key"][0], "substring") >= 0.9
-                    and tags.similarity(tags.norm(tags.pick(first.tags, "artist")), a["key"][1], "substring") >= 0.9
+                    and matching.artist_similarity(
+                        tags.norm(tags.pick(first.tags, "artist")), artist_names(config, a["key"][1])
+                    )
+                    >= 0.9
                 ),
                 None,
             )

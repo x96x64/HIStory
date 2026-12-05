@@ -139,6 +139,7 @@ The catalog folder is chosen in this order: the `--home DIR` option, the `HISTOR
 | `[convert] min_free_gb` | An album is not converted unless this much space stays free (default 10) |
 | `[store] album`, `file` | Optional: one album bought in the Music app's store and how to find its file |
 | `[match.aliases]` | Optional: download album names that differ from the catalog's |
+| `[match.artists]` | Optional: download artist names that differ from the catalog's |
 | `[match.renumber."Album"]` | Optional: `disc` and `offset` for a download that is one disc of a larger set |
 
 ## Troubleshooting

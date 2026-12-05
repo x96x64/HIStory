@@ -164,12 +164,21 @@ def scan(roots) -> list[Folder]:
     return [f for root in roots if Path(root).is_dir() for f in find_folders(Path(root))]
 
 
-def pick_folder(album: dict, folders: list[Folder], threshold: float):
-    """The downloaded folder for this album: names match partially and the track count is equal."""
+def artist_similarity(text: str, artists) -> float:
+    """How well a download's artist matches the best of the catalog artist's names (the name and its aliases)."""
+    return max(similarity(text, name, "substring") for name in artists)
+
+
+def pick_folder(album: dict, folders: list[Folder], threshold: float, artists=()):
+    """The downloaded folder for this album: names match partially and the track count is equal.
+
+    artists holds further normalized names a download of the album's artist may carry ([match.artists]).
+    """
     near = []
+    names = (album["key"][1], *artists)
     for f in folders:
         a = similarity(f.album, album["key"][0], "substring")
-        r = similarity(f.artist, album["key"][1], "substring")
+        r = artist_similarity(f.artist, names)
         if a >= threshold and r >= threshold:
             near.append((a + r, f))
     near.sort(key=lambda x: -x[0])
