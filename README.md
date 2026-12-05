@@ -39,21 +39,23 @@ Run `hist doctor` at any time to see which of these are present on your machine.
 
 ## Installation
 
-The recommended installation uses `pipx`, which keeps the tool and its environment separate from other Python projects:
+HIStory installs from [PyPI](https://pypi.org/project/his-story/) as the package `his-story`, which has no third-party Python dependencies.
 
-```sh
+Install with `pipx`, which keeps the tool and its environment separate from other Python projects (recommended):
+
+```bash
 pipx install his-story
 ```
 
-`pip` installs it into the Python environment of your choice:
+Or with `pip`, into the Python environment of your choice:
 
-```sh
+```bash
 pip install his-story
 ```
 
-For work on the code, an editable install from a clone of the repository is used:
+To work on the code, install it in editable mode from a clone of the repository:
 
-```sh
+```bash
 git clone https://github.com/x96x64/HIStory.git
 cd HIStory
 python3 -m venv .venv
@@ -61,7 +63,7 @@ python3 -m venv .venv
 .venv/bin/hist --version
 ```
 
-All three ways install the same command, `hist`. Install the external tools from the Requirements section separately.
+All three ways provide the same command, `hist`. Install the external tools from [Requirements](https://github.com/x96x64/HIStory/blob/main/README.md#requirements) separately. Update with `pipx upgrade his-story` or `pip install --upgrade his-story`, and uninstall with `pipx uninstall his-story` or `pip uninstall his-story`. Uninstalling leaves the catalog folder in place.
 
 ## Quick Start
 
