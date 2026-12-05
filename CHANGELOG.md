@@ -31,6 +31,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The help text of `hist dates --json` now names `check` among the commands it applies to. `--disc`, `--track`,
   `catalog add --dry-run`, `evacuate --dry-run` and the positional arguments of `catalog set`, `unset` and `add` now
   have a help text.
+- `docs/commands.md` now says that `hist watch` reads `config.toml` only when it starts. After a change to the file,
+  for example a new entry in `[match.aliases]` or `[match.artists]`, stop the watch and start it again.
 
 ### Removed
 
