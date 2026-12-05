@@ -149,9 +149,16 @@ When a command fails, the message says what to run next. Run it again with `-v` 
 
 ## Development and Contributing
 
-[CONTRIBUTING.md](https://github.com/x96x64/HIStory/blob/main/CONTRIBUTING.md) explains how to set up a development environment, run the tests and submit a pull request, and [CODE_OF_CONDUCT.md](https://github.com/x96x64/HIStory/blob/main/CODE_OF_CONDUCT.md) describes the behavior expected in the project. Contributions are welcome. The repository's [AGENTS.md](https://github.com/x96x64/HIStory/blob/main/AGENTS.md) documents the conventions that AI coding agents and people follow when changing the code.
+Issues and pull requests are welcome, and [CONTRIBUTING.md](https://github.com/x96x64/HIStory/blob/main/CONTRIBUTING.md) describes the setup, the tests, the commit conventions and the release procedure. [AGENTS.md](https://github.com/x96x64/HIStory/blob/main/AGENTS.md) records the conventions that AI coding agents and people follow when changing the code. Please follow the [Code of Conduct](https://github.com/x96x64/HIStory/blob/main/CODE_OF_CONDUCT.md).
 
-The tool itself needs only the Python standard library; the tests use pytest. After `pip install -e '.[dev]'`, run `python -m pytest -q`, `ruff check .` and `ruff format --check .`. The tests never touch a real Music app or catalog, and tests that need ffmpeg, flac or exiftool skip themselves when those are missing. See CONTRIBUTING.md for the exact commands used by CI. The release process is described in [docs/releasing.md](https://github.com/x96x64/HIStory/blob/main/docs/releasing.md).
+```bash
+pip install -e '.[dev]'
+python -m pytest -q
+ruff check .
+ruff format --check .
+```
+
+The tool itself needs only the Python standard library, and the tests use pytest. They never touch a real Music app or catalog, and tests that need ffmpeg, flac or exiftool skip themselves when those are missing. See [CONTRIBUTING.md](https://github.com/x96x64/HIStory/blob/main/CONTRIBUTING.md) for the exact commands used by CI. The release process is described in [docs/releasing.md](https://github.com/x96x64/HIStory/blob/main/docs/releasing.md).
 
 ## Versioning and Changelog
 
@@ -161,7 +168,7 @@ Every notable change is recorded in [CHANGELOG.md](https://github.com/x96x64/HIS
 
 ## Security
 
-Please do not report security problems in a public issue. [SECURITY.md](SECURITY.md) describes which versions are supported and how to report a vulnerability privately.
+Report vulnerabilities privately through a GitHub security advisory, as described in [SECURITY.md](https://github.com/x96x64/HIStory/blob/main/SECURITY.md), and not in a public issue. SECURITY.md also lists the supported versions.
 
 `hist` runs external programs (ffmpeg, flac, exiftool, osascript, SetFile) without a shell and makes no network connections and needs no credentials. It writes only to the catalog folder, the download folders and, when you ask for it, the library folder and the Music app.
 
