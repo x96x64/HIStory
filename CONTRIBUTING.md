@@ -57,7 +57,7 @@ author and the committer; `AGENTS.md` describes that rule.
 ## Changelog and Release Notes
 
 - The release notes of a version are its `CHANGELOG.md` section, verbatim, followed by a blank line and the line
-  `**Full Changelog**: <compare URL>`, taken from the link reference of that version. `python
+  `**Full Changelog**: <compare URL>`, taken from the link reference of that version. `python3
   scripts/release_notes.py X.Y.Z` prints them, and the release workflow uses the same script, so the format is fixed
   and has one source.
 - Write the notes of each version as completely and in as much detail as possible. Record every user-visible change
