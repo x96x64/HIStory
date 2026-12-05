@@ -139,6 +139,8 @@ def read_tracks(found, blob_dir: Path | None = None) -> list[Track]:
                 exiftool(),
                 "-q",
                 "-j",
+                "-api",
+                "StructFormat=JSONQ",  # every value as text; else an album named "1" reads back as the number 1
                 "-b",
                 "-G1",
                 "-charset",

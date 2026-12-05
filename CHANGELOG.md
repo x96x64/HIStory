@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- Conversion no longer fails with "the M4A tags differ from the catalog" when a tag value is only digits, such as an
+  album named "1". exiftool printed such values as numbers, and hist now reads every tag value as text.
+
 ## [2.6.1] - 2026-12-05
 
 ### Added

@@ -35,6 +35,16 @@ def test_convert_writes_exact_tags_and_removes_flac(env):
     assert "Hits" in state.converted(env.config().state).names()
 
 
+def test_numeric_looking_tag_values_are_read_as_text(env):
+    d = setup_album(env, album="1", folder="1", titles=("1999", "2"), catalog_titles=("1999", "2"))
+    result = convert.run_once(env.config(), convert.Options())
+    assert result.converted == 1
+    for t in tags.read_tracks(tags.find_tracks([d], "m4a")):
+        assert t.tags["ItemList:Album"] == "1"
+        assert t.tags["ItemList:Title"] in ("1999", "2")
+    assert {t.tags["ItemList:Album"] for t in catalog.load(env.config())} == {"1"}
+
+
 def test_keep_flac_and_dry_run(env, caplog, monkeypatch):
     d = setup_album(env)
     monkeypatch.setattr(log, "handlers", [caplog.handler])  # the console handler exists only after main() ran
