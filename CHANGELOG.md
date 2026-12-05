@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [2.6.1] - 2026-12-05
+
 ### Added
 
 - `config.toml` accepts a section `[match.artists]` that maps a catalog artist to the artist name of the downloads,
@@ -423,7 +425,8 @@ This release contains breaking changes; see the migration steps below.
 - Safe stopping (first Ctrl-C or `hist stop` finishes the current album), locks against concurrent runs, and
   log files under `state/logs/`.
 
-[Unreleased]: https://github.com/x96x64/HIStory/compare/v2.6.0...HEAD
+[Unreleased]: https://github.com/x96x64/HIStory/compare/v2.6.1...HEAD
+[2.6.1]: https://github.com/x96x64/HIStory/compare/v2.6.0...v2.6.1
 [2.6.0]: https://github.com/x96x64/HIStory/compare/v2.5.1...v2.6.0
 [2.5.1]: https://github.com/x96x64/HIStory/compare/v2.5.0...v2.5.1
 [2.5.0]: https://github.com/x96x64/HIStory/compare/v2.4.3...v2.5.0
