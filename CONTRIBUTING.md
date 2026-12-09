@@ -63,8 +63,9 @@ author and the committer; `AGENTS.md` describes that rule.
 - Write the notes of each version as completely and in as much detail as possible. Record every user-visible change
   in its category (Added, Changed, Deprecated, Removed, Fixed, Security), and for a breaking change say what to run
   to migrate.
-- Once a version is released (tagged), its `CHANGELOG.md` section and its GitHub release notes are never edited
-  again. Put a correction into the notes of a later version.
+- Once a version is released (tagged), its `CHANGELOG.md` section and its GitHub release notes are never edited again,
+  except for whitespace and line-break changes that leave every word unchanged. Put a correction into the notes of a
+  later version.
 
 ## Releases
 

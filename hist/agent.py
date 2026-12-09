@@ -263,7 +263,8 @@ def agents_md(repository: bool = False) -> str:
                     "No automation may commit as `github-actions[bot]`. Before publishing, review every staged "
                     "change, and all history, ignored files and untracked files.",
                     "Once a version is released (tagged), its `CHANGELOG.md` section and its GitHub release "
-                    "notes are never edited again; put corrections into the notes of a later version.",
+                    "notes are never edited again, except for whitespace and line-break changes that leave "
+                    "every word unchanged; put corrections into the notes of a later version.",
                 ]
             ),
             "## Security Considerations\n",
