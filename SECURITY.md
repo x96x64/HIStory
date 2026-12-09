@@ -2,7 +2,9 @@
 
 ## Supported Versions
 
-Security fixes are made in the latest release only.
+Security fixes are made in the latest minor version only. Older versions are not patched; update to the latest
+release with `pipx upgrade his-story` or `pip install --upgrade his-story`, and run `hist --version` to see which
+version is installed.
 
 | Version | Supported |
 | ------- | --------- |
