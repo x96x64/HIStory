@@ -187,6 +187,7 @@ def agents_md(repository: bool = False) -> str:
                 ]
             ),
             "## Documentation\n",
+            "Give every section of `README.md` at least three lines of body text in GitHub's desktop view.\n",
             "Before committing, pushing or otherwise publishing a change that adds or edits documentation, code "
             "comments or commit messages, review the changed text with the humanizer skill and apply its findings. "
             "Documentation includes Markdown files such as `README.md`, `CHANGELOG.md` and the files under `docs/`, "

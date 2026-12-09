@@ -32,6 +32,8 @@ python -m venv .venv && .venv/bin/pip install -e '.[dev]'
 
 ## Documentation
 
+Give every section of `README.md` at least three lines of body text in GitHub's desktop view.
+
 Before committing, pushing or otherwise publishing a change that adds or edits documentation, code comments or commit messages, review the changed text with the humanizer skill and apply its findings. Documentation includes Markdown files such as `README.md`, `CHANGELOG.md` and the files under `docs/`, and the bodies of pull requests and release notes. For a commit message, review the body; the subject keeps the Conventional Commits form that commitlint enforces (`type(scope): subject`, lowercase, imperative, at most 72 characters), and no finding may change that form. Review only the changed prose, comments and commit messages, and leave code, string literals and test data unchanged. Do not apply a finding that would change a fact, a number, a condition or the strength of a claim. When a finding conflicts with another rule in this file, such as ASCII quotes, this file takes precedence. State in the completion report which text the review covered and which findings were not applied, and why.
 
 ## Testing Instructions
