@@ -173,6 +173,4 @@ Report vulnerabilities privately through a GitHub security advisory, as describe
 
 ## License
 
-HIStory is released under the MIT License; the full text is in the [LICENSE](https://github.com/x96x64/HIStory/blob/main/LICENSE) file. The license applies to the code and the documentation in this repository, and to the packages published on PyPI.
-
-Copyright is held by the HIStory contributors. Contributions are accepted under the same license.
+HIStory is licensed under the [MIT License](https://github.com/x96x64/HIStory/blob/main/LICENSE). Contributions are accepted under the same license, as described in [CONTRIBUTING.md](https://github.com/x96x64/HIStory/blob/main/CONTRIBUTING.md). The license applies to the code and the documentation in this repository, and to the packages published on PyPI. Copyright is held by the HIStory contributors. The tools that `hist` runs, such as ffmpeg, flac and exiftool, are not part of this repository and keep their own licenses.
