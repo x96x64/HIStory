@@ -72,3 +72,8 @@ Maintainers release as described in [docs/releasing.md](docs/releasing.md). In s
 `pyproject.toml`, move the Unreleased entries of the changelog under the new version, commit
 with `chore(release): X.Y.Z`, tag `vX.Y.Z` and push the tag. The release workflow tests, builds and publishes to PyPI
 and creates the GitHub Release.
+
+## License
+
+Contributions are accepted under the [MIT License](https://github.com/x96x64/HIStory/blob/main/LICENSE) that covers the
+project. By opening a pull request, you agree that your contribution is licensed under it.
