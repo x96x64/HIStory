@@ -163,9 +163,7 @@ The tool itself needs only the Python standard library, and the tests use pytest
 
 ## Versioning and Changelog
 
-The project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). The current version is 2.6.0; `hist --version` prints the installed one. The same version is published on PyPI as `his-story`.
-
-Every notable change is recorded in [CHANGELOG.md](https://github.com/x96x64/HIStory/blob/main/CHANGELOG.md), in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format. Read it before upgrading, because changes to the catalog format or to command behavior are listed there.
+Releases follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html). The version in `pyproject.toml` is the version of the latest release, `hist --version` prints the installed one, and each release is an annotated `vX.Y.Z` tag on `main`. Pushing a tag runs the release workflow, which tests the code, builds the package, publishes it on PyPI as `his-story` and creates a release on the [Releases](https://github.com/x96x64/HIStory/releases) page. Only the latest release receives fixes, and every notable change is listed in the [changelog](https://github.com/x96x64/HIStory/blob/main/CHANGELOG.md), which follows the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format. Read it before upgrading, because changes to the catalog format or to command behavior are listed there.
 
 ## Security
 
