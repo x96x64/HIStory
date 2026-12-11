@@ -186,7 +186,7 @@ def agents_md(repository: bool = False) -> str:
                     "Write help text and documentation in clear, formal English with ASCII quotes.",
                 ]
             ),
-            "## Change discipline\n",
+            "## Change Discipline\n",
             _bullets(
                 [
                     "Prefer the most conventional, widely used solution for this stack; avoid novel patterns.",

@@ -30,7 +30,7 @@ python -m venv .venv && .venv/bin/pip install -e '.[dev]'
 - Commands are `argparse` sub-commands in `hist/cli.py`; keep the logic in the other modules and keep `cli.py` thin.
 - Write help text and documentation in clear, formal English with ASCII quotes.
 
-## Change discipline
+## Change Discipline
 
 - Prefer the most conventional, widely used solution for this stack; avoid novel patterns.
 - Keep the diff minimal: change only what the task requires; no drive-by refactors, renames, reformatting or rewrapping.

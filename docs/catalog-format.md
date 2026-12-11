@@ -1,4 +1,4 @@
-# Catalog format
+# Catalog Format
 
 The catalog folder is chosen by `--home DIR`, else `$HISTORY_HOME`, else `~/Library/Application Support/HIStory`. It holds the exact metadata that every track must end up
 with. Edit it with `hist catalog` and `hist dates`; the files are plain JSON and TOML, and `config.toml` may be edited
@@ -123,7 +123,7 @@ Rules:
 Every change made by `hist catalog set`, `unset`, `edit`, `cover`, `add`, `remove` or `import` keeps the previous files in a new folder
 `state/backups/<time>-<command>/`, for example `state/backups/20261110-210045-catalog-remove/`.
 
-## Spec files
+## Spec Files
 
 A spec file describes an album to add. It is not part of the catalog folder: keep it anywhere, and add the album
 with `hist catalog add SPEC --from DIR` once its download is complete. From then on the catalog is what counts,
