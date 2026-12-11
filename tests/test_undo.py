@@ -104,3 +104,30 @@ def test_a_missing_file_is_kept_as_an_absent_marker(tmp_path):
     backup = state.Backup(tmp_path, "catalog")
     assert backup.keep(tmp_path / "dates.json") is None
     assert (backup.path / "dates.json.absent").is_file()
+
+
+def test_a_new_backup_removes_all_but_the_previous_one(tmp_path):
+    backups = tmp_path / "backups"
+    for name in ("20261201-000000-catalog", "20261202-000000-retag", "20261203-000000-relocate"):
+        (backups / name).mkdir(parents=True)
+    (backups / "notes.txt").write_text("not a backup")
+    backup = state.Backup(tmp_path, "catalog")
+    backup.keep(tmp_path / "tracks.json")
+    assert {p.name for p in backups.iterdir()} == {"20261203-000000-relocate", backup.path.name, "notes.txt"}
+
+
+def test_undo_restores_a_backup_that_its_own_backup_removes(home):
+    main(["catalog", "set", "best", "Genre", "Soul"])
+    (home / "state" / "backups" / "29990101-000000-retag").mkdir()
+    assert main(["catalog", "undo"]) == 0
+    assert genres(home) == ["Pop", "Pop"]
+
+
+def test_a_new_backup_keeps_the_newest_backup_that_undo_can_restore(home):
+    main(["catalog", "set", "best", "Genre", "Soul"])
+    backups = home / "state" / "backups"
+    (backups / "29990101-000000-relocate").mkdir()
+    state.Backup(home / "state", "retag").folder()
+    assert len(list(backups.iterdir())) == 3
+    assert main(["catalog", "undo"]) == 0
+    assert genres(home) == ["Pop", "Pop"]

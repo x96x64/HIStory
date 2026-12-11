@@ -121,7 +121,9 @@ Rules:
   `Song (feat. Guest) [Live]`.
 
 Every change made by `hist catalog set`, `unset`, `edit`, `cover`, `add`, `remove` or `import` keeps the previous files in a new folder
-`state/backups/<time>-<command>/`, for example `state/backups/20261110-210045-catalog-remove/`.
+`state/backups/<time>-<command>/`, for example `state/backups/20261110-210045-catalog-remove/`. Making a new
+folder removes the older ones except the previous one and the newest one that `hist catalog undo` can
+restore.
 
 ## Spec Files
 
