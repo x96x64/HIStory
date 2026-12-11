@@ -186,6 +186,19 @@ def agents_md(repository: bool = False) -> str:
                     "Write help text and documentation in clear, formal English with ASCII quotes.",
                 ]
             ),
+            "## Change discipline\n",
+            _bullets(
+                [
+                    "Prefer the most conventional, widely used solution for this stack; avoid novel patterns.",
+                    "Keep the diff minimal: change only what the task requires; no drive-by refactors, renames, "
+                    "reformatting or rewrapping.",
+                    "Match the surrounding code: naming, structure, error handling, comments and idioms of the "
+                    "nearest existing code win over personal preference.",
+                    "When choices conflict, pick the option a maintainer of this repo would most likely pick, "
+                    "and state the trade-off briefly.",
+                    "In Claude Code, review non-trivial changes with `/simplify` before committing.",
+                ]
+            ),
             "## Documentation\n",
             "Give every section of `README.md` at least three lines of body text in GitHub's desktop view.\n",
             "Before committing, pushing or otherwise publishing a change that adds or edits documentation, code "

@@ -30,6 +30,14 @@ python -m venv .venv && .venv/bin/pip install -e '.[dev]'
 - Commands are `argparse` sub-commands in `hist/cli.py`; keep the logic in the other modules and keep `cli.py` thin.
 - Write help text and documentation in clear, formal English with ASCII quotes.
 
+## Change discipline
+
+- Prefer the most conventional, widely used solution for this stack; avoid novel patterns.
+- Keep the diff minimal: change only what the task requires; no drive-by refactors, renames, reformatting or rewrapping.
+- Match the surrounding code: naming, structure, error handling, comments and idioms of the nearest existing code win over personal preference.
+- When choices conflict, pick the option a maintainer of this repo would most likely pick, and state the trade-off briefly.
+- In Claude Code, review non-trivial changes with `/simplify` before committing.
+
 ## Documentation
 
 Give every section of `README.md` at least three lines of body text in GitHub's desktop view.
