@@ -301,9 +301,9 @@ def test_dates_set_infers_the_kind_and_keeps_backups(home, capsys):
     ]
     assert main(["dates", "set", "A/Best Of", "2002-02-03", "--kind", "album"]) == 0
     assert dates_doc(home)[1]["date"] == "2002-02-03"
-    assert len([b for b in backups(home) if "-dates-set" in b]) == 3  # the repeat of a date writes nothing
+    assert len([b for b in backups(home) if "-dates-set" in b]) == 2  # the repeat of a date writes nothing
     assert main(["dates", "set", "A/Best Of", "2002-02-03"]) == 0
-    assert len([b for b in backups(home) if "-dates-set" in b]) == 3
+    assert len([b for b in backups(home) if "-dates-set" in b]) == 2
 
 
 def test_dates_set_validates_input(home, capsys):

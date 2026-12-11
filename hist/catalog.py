@@ -264,17 +264,9 @@ def remove_album(config: Config, album_text: str, dry_run: bool = False, exact: 
     return {"album": album, "tracks": len(gone), "dates": dates_removed, "covers": covers}
 
 
-BACKUP_FILES = ("tracks.json", "dates.json", "tracks.json.absent", "dates.json.absent")
-BACKUP_NAME = re.compile(r"^(\d{8}-\d{6})-(catalog|dates)")
-
-
 def latest_backup(config: Config) -> Path | None:
     """The newest folder of state/backups that holds a tracks.json or a dates.json (or a marker that one was absent)."""
-    folders = [
-        d
-        for d in (config.state / "backups").glob("*")
-        if d.is_dir() and BACKUP_NAME.match(d.name) and any((d / n).is_file() for n in BACKUP_FILES)
-    ]
+    folders = [d for d in (config.state / "backups").glob("*") if d.is_dir() and state.restorable(d)]
     return max(folders, key=lambda d: (d.name[:15], d.stat().st_mtime_ns), default=None)
 
 
@@ -314,13 +306,15 @@ def undo(config: Config, dry_run: bool = False) -> dict:
     }
     if dry_run:
         return report
+    files = {name: (source / name).read_bytes() for name in names}
+    cover_files = {digest: (cover_dir / digest).read_bytes() for digest in covers}
     backup = state.Backup(config.state, "catalog-undo")
     for name in names + removed:
         backup.keep(config.home / name)
-    for digest in covers:
-        state.write_bytes(config.covers / digest, (cover_dir / digest).read_bytes())
-    for name in names:
-        state.write_bytes(config.home / name, (source / name).read_bytes())
+    for digest, data in cover_files.items():
+        state.write_bytes(config.covers / digest, data)
+    for name, data in files.items():
+        state.write_bytes(config.home / name, data)
     for name in removed:
         (config.home / name).unlink(missing_ok=True)
     report["backup"] = str(backup.path) if backup.path else None

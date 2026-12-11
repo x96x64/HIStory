@@ -232,6 +232,7 @@ changed. When a command created `tracks.json` or `dates.json`, its backup folder
 removed file is kept in the undo backup, so a second `undo` brings it back. `state/added.json` and
 `state/converted.json` are not restored. The library files keep their
 tags until `hist retag`. With `--dry-run`, show what would be restored.
+Each new backup folder removes the older ones except the previous one and the newest one that `undo` can restore.
 
 `remove ALBUM [--dry-run] [--exact]`
 : Remove an album from the catalog folder after you have removed it from the Music app: its tracks, its

@@ -98,8 +98,22 @@ def unique(path: Path) -> Path:
     return target
 
 
+BACKUP_FOLDER = re.compile(r"^\d{8}-\d{6}-")
+BACKUP_FILES = ("tracks.json", "dates.json", "tracks.json.absent", "dates.json.absent")
+BACKUP_NAME = re.compile(r"^(\d{8}-\d{6})-(catalog|dates)")
+
+
+def restorable(folder: Path) -> bool:
+    """Whether 'hist catalog undo' can restore a folder of state/backups: one of the catalog or of dates.json."""
+    return bool(BACKUP_NAME.match(folder.name)) and any((folder / n).is_file() for n in BACKUP_FILES)
+
+
 class Backup:
-    """The folder state/backups/<time>-<command> that keeps the files one command changes, made on first use."""
+    """The folder state/backups/<time>-<command> that keeps the files one command changes, made on first use.
+
+    Making it removes every older folder of state/backups but the newest one and the newest one that
+    'hist catalog undo' can restore, so the previous backup is kept and undo always has one to restore.
+    """
 
     def __init__(self, state_dir: Path, command: str):
         self.base = state_dir / "backups" / f"{time.strftime('%Y%m%d-%H%M%S')}-{command}"
@@ -109,6 +123,18 @@ class Backup:
         if self.path is None:
             self.path = unique(self.base)
             self.path.mkdir(parents=True)
+            older = sorted(
+                [
+                    d
+                    for d in self.path.parent.iterdir()
+                    if d != self.path and d.is_dir() and BACKUP_FOLDER.match(d.name)
+                ],
+                key=lambda d: (d.name[:15], d.stat().st_mtime_ns),
+            )
+            keep = older[-1:] + [d for d in older if restorable(d)][-1:]
+            for d in older:
+                if d not in keep:
+                    shutil.rmtree(d)
         return self.path
 
     def keep(self, path: Path, name: str | None = None) -> Path | None:
