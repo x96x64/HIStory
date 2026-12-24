@@ -45,7 +45,8 @@ feat(config)!: rename the library key
 CI checks the messages of every pull request with commitlint.
 
 Commit under your own name. Only the maintainer's own work done with Claude is committed with Claude as both the
-author and the committer; `AGENTS.md` describes that rule.
+author and the committer, and work done with Grok is committed with Grok in the same way; `AGENTS.md` describes that
+rule.
 
 ## Branches and Pull Requests
 

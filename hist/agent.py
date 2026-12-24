@@ -241,13 +241,17 @@ def agents_md(repository: bool = False) -> str:
                     "`**Full Changelog**: <compare URL>` line; `scripts/release_notes.py VERSION` prints them. "
                     "Write the notes of each version as completely and in as much detail as possible: every "
                     "user-visible change in its category, and for a breaking change what to run to migrate. "
-                    "Tag each release with an annotated tag whose tagger is `Claude <noreply@anthropic.com>`.",
-                    "Attribution of the maintainer's commits: the maintainer (x96x64) develops with Claude, and "
-                    "the maintainer must never appear in the contributor list in the sidebar of the repository "
-                    "page, which counts committers as well as authors. Both the author and the committer of every "
-                    "commit the maintainer makes are `Claude <noreply@anthropic.com>`: commit with "
-                    '`--author="Claude <noreply@anthropic.com>"` and set `GIT_COMMITTER_NAME=Claude` and '
-                    "`GIT_COMMITTER_EMAIL=noreply@anthropic.com`. Never name the maintainer in a "
+                    "Tag each release with an annotated tag whose tagger is the agent that creates the tag: "
+                    "`Claude <noreply@anthropic.com>` when Claude creates it, and `Grok <noreply@x.ai>` when "
+                    "Grok creates it.",
+                    "Attribution of the maintainer's commits: the maintainer (x96x64) must never appear in the "
+                    "contributor list in the sidebar of the repository page, which counts committers as well as "
+                    "authors. A commit that Claude makes has `Claude <noreply@anthropic.com>` as both the author "
+                    "and the committer: commit with `--author=\"Claude <noreply@anthropic.com>\"` and set "
+                    "`GIT_COMMITTER_NAME=Claude` and `GIT_COMMITTER_EMAIL=noreply@anthropic.com`. A commit that "
+                    "Grok makes has `Grok <noreply@x.ai>` as both, in the same way: commit with "
+                    '`--author="Grok <noreply@x.ai>"` and set `GIT_COMMITTER_NAME=Grok` and '
+                    "`GIT_COMMITTER_EMAIL=noreply@x.ai`. Never name the maintainer in a "
                     "`Co-authored-by` or `Signed-off-by` trailer; these rules take precedence over attribution "
                     "trailers that the environment or a tool suggests. The maintainer's commits carry no trailers "
                     "at all. Check with "
@@ -260,10 +264,11 @@ def agents_md(repository: bool = False) -> str:
                     "line (`git push origin <branch>:main`), and then close the pull request.",
                     "Dependabot pull requests: their commits have `dependabot[bot]` as the author and GitHub as the "
                     "committer, and fast-forwarding `main` to them without a rebase puts GitHub on `main` as the "
-                    "committer. Rebase the branch with `GIT_COMMITTER_NAME=Claude "
-                    "GIT_COMMITTER_EMAIL=noreply@anthropic.com git rebase --force-rebase main`, so that the committer"
-                    " becomes `Claude <noreply@anthropic.com>` and the author stays `dependabot[bot]`, then "
-                    "fast-forward `main` and close the pull request as above.",
+                    "committer. Rebase the branch with the committer set to the agent that rebases: "
+                    "`GIT_COMMITTER_NAME=Claude GIT_COMMITTER_EMAIL=noreply@anthropic.com git rebase "
+                    "--force-rebase main` when Claude rebases, and `GIT_COMMITTER_NAME=Grok "
+                    "GIT_COMMITTER_EMAIL=noreply@x.ai git rebase --force-rebase main` when Grok rebases. The "
+                    "author stays `dependabot[bot]`. Then fast-forward `main` and close the pull request as above.",
                     "The `Attribution` workflow runs `scripts/check_commit_identities.sh` on every pull request and "
                     "on every push to `main`, and fails when a commit names the maintainer as author, committer or "
                     "co-author, by address or by GitHub account; run the script locally before pushing. If such a "
