@@ -24,7 +24,7 @@ The conversion is lossless and verified. Each M4A must decode to exactly the sam
 - `hist watch` converts downloads as they complete, checks the albums you add, and ends by itself when every album is converted and in the library. It can be stopped safely at any time with Ctrl-C or `hist stop`.
 - `hist retag` writes changed catalog tags back into existing M4A files, saving the previous tags first.
 - Machine-readable output with `--json` on the read commands, a batch editor with `--dry-run`, and a built-in guide for AI agents (`hist agent-help`).
-- Every change to the catalog keeps a backup, and writers take a lock so that two processes never write the catalog at once.
+- Every change to the catalog keeps a backup, older backup folders are pruned, and writers take a lock so that two processes never write the catalog at once.
 - No third-party Python dependencies: the tool uses only the Python standard library and calls the external programs listed below.
 
 ## Requirements
@@ -107,7 +107,7 @@ Global options go before the command: `--home DIR` selects the catalog folder, `
 
 The catalog is a folder (see Configuration for where it is) that holds everything `hist` needs to know about your library: `config.toml` for settings, `tracks.json` for the exact tags, `covers/` for cover images named by their SHA-256 hash, and `dates.json` for folder dates. A `state/` folder holds progress records, logs, locks and backups; it is created by `hist` and is not part of the catalog. The exact file formats are described in [docs/catalog-format.md](https://github.com/x96x64/HIStory/blob/main/docs/catalog-format.md).
 
-Changes are made with `hist catalog` commands rather than by hand. Each command that changes `tracks.json` or `dates.json` first checks the change, then writes the file once, and keeps the previous files in a new folder `state/backups/<time>-<command>/`. A rejected change leaves the catalog untouched. `hist catalog undo` restores the newest backup, and a second `undo` redoes the change.
+Changes are made with `hist catalog` commands rather than by hand. Each command that changes `tracks.json` or `dates.json` first checks the change, then writes the file once, and keeps the previous files in a new folder `state/backups/<time>-<command>/`. Making that folder removes the older ones except the previous one and the newest one that `hist catalog undo` can restore. A rejected change leaves the catalog untouched. `hist catalog undo` restores the newest backup, and a second `undo` redoes the change.
 
 Writers take an exclusive lock named "catalog", so a second writer fails at once with the error code `locked` instead of corrupting the files. `hist catalog check` verifies that the catalog is consistent, and `hist doctor` reports whether `watch` or `convert` is currently running.
 

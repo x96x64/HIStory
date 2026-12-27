@@ -58,7 +58,7 @@ hist keeps the exact tags of every track in a catalog (tracks.json, covers/, dat
 
 - No command asks a question. 'catalog edit' reads standard input when FILE is '-' or omitted, and fails at once when that is a terminal.
 - Name an album with text from its name; if the text matches several albums the command fails and lists them. Use --exact with the full name (from 'hist catalog list --json') to be sure.
-- Every change to the catalog keeps the previous files in <home>/state/backups/. One writer runs at a time; a second one fails at once with code 'locked'.
+- Every change to the catalog keeps the previous files in <home>/state/backups/, and older backup folders are pruned. One writer runs at a time; a second one fails at once with code 'locked'.
 - Changing the catalog does not change the files in the library. Run 'hist retag' afterwards.
 
 1. Inspect
@@ -183,6 +183,6 @@ With --json an error is printed on standard error as {"error": {"message": ..., 
 
 ## Security Considerations
 
-- Every command that changes the catalog keeps the previous files in `state/backups/` first.
+- Every command that changes the catalog keeps the previous files in `state/backups/` first, and older backup folders are pruned.
 - `hist` makes no network connections and needs no credentials; do not commit secrets or a real catalog.
 - Commands that change the Music app or the library folder are marked in `docs/commands.md`; tests never run them against a real library.

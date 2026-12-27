@@ -9,6 +9,7 @@ All notable changes to this project are documented in this file. The format is b
 - A new folder of `state/backups/` removes the older ones except the previous one and the newest one that
   `hist catalog undo` can restore, so the folder no longer grows with every change and `undo` still works after
   a `retag` or `relocate`.
+- The README and the agent guide describe that pruning.
 
 ## [2.6.2] - 2026-12-06
 

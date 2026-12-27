@@ -16,8 +16,8 @@ GUIDE = {
         "once when that is a terminal.",
         "Name an album with text from its name; if the text matches several albums the command fails and lists "
         "them. Use --exact with the full name (from 'hist catalog list --json') to be sure.",
-        "Every change to the catalog keeps the previous files in <home>/state/backups/. One writer runs at a "
-        "time; a second one fails at once with code 'locked'.",
+        "Every change to the catalog keeps the previous files in <home>/state/backups/, and older backup "
+        "folders are pruned. One writer runs at a time; a second one fails at once with code 'locked'.",
         "Changing the catalog does not change the files in the library. Run 'hist retag' afterwards.",
     ],
     "workflow": [
@@ -288,7 +288,8 @@ def agents_md(repository: bool = False) -> str:
             "## Security Considerations\n",
             _bullets(
                 [
-                    "Every command that changes the catalog keeps the previous files in `state/backups/` first.",
+                    "Every command that changes the catalog keeps the previous files in `state/backups/` first, "
+                    "and older backup folders are pruned.",
                     "`hist` makes no network connections and needs no credentials; do not commit secrets or a "
                     "real catalog.",
                     "Commands that change the Music app or the library folder are marked in `docs/commands.md`; "
@@ -321,9 +322,9 @@ def agents_md(repository: bool = False) -> str:
                 ]
             ),
             "## Recovering from Backups\n",
-            "Each change keeps the files it replaced in `state/backups/<time>-<command>/`. To undo the latest change "
-            "run `hist catalog undo`; to go back further, copy `tracks.json` or `dates.json` from a folder back into "
-            "this folder. Then run `hist catalog check`.\n",
+            "Each change keeps the files it replaced in `state/backups/<time>-<command>/`. Making a new folder "
+            "removes the older ones except the previous one and the newest one that `undo` can restore. To undo "
+            "the latest change run `hist catalog undo`. Then run `hist catalog check`.\n",
         ]
     return "\n".join(out)
 
