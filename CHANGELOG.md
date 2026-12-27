@@ -6,10 +6,19 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Changed
 
-- A new folder of `state/backups/` removes the older ones except the previous one and the newest one that
-  `hist catalog undo` can restore, so the folder no longer grows with every change and `undo` still works after
-  a `retag` or `relocate`.
+- A new folder of `state/backups/` removes the older ones except the previous one and the newest one that `hist catalog undo` can restore, so the folder no longer grows with every change and `undo` still works after a `retag` or `relocate`.
 - The README and the agent guide describe that pruning.
+- The agent guide states the commit identity of Grok next to that of Claude.
+- The agent guide adds change discipline rules: prefer conventional solutions, keep diffs minimal, and match the surrounding code.
+- The agent guide asks agents other than Claude Code to review the whole diff and simplify it themselves.
+- The agent guide requires at least three lines of body text in every README section.
+- The headings of `docs/catalog-format.md` and the agent guide use strict MLA title case.
+- CHANGELOG entries and paragraphs sit on one line each.
+- The rule that freezes released sections also exempts whitespace and line-break changes, and CONTRIBUTING.md states it.
+- CONTRIBUTING.md states the license under which contributions are accepted.
+- SECURITY.md says that only the latest minor version is patched, and tells users how to update.
+- The README license section is shorter, and its versioning paragraph says where the version is kept and what the release workflow publishes.
+- CI names the Tests, Commit Messages and Build the Package jobs, and each pinned action names the full version it is tagged with.
 
 ## [2.6.2] - 2026-12-06
 
