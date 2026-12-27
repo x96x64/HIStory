@@ -249,7 +249,7 @@ def agents_md(repository: bool = False) -> str:
                     "Attribution of the maintainer's commits: the maintainer (x96x64) must never appear in the "
                     "contributor list in the sidebar of the repository page, which counts committers as well as "
                     "authors. A commit that Claude makes has `Claude <noreply@anthropic.com>` as both the author "
-                    "and the committer: commit with `--author=\"Claude <noreply@anthropic.com>\"` and set "
+                    'and the committer: commit with `--author="Claude <noreply@anthropic.com>"` and set '
                     "`GIT_COMMITTER_NAME=Claude` and `GIT_COMMITTER_EMAIL=noreply@anthropic.com`. A commit that "
                     "Grok makes has `Grok <noreply@x.ai>` as both, in the same way: commit with "
                     '`--author="Grok <noreply@x.ai>"` and set `GIT_COMMITTER_NAME=Grok` and '
