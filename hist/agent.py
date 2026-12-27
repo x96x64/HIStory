@@ -196,7 +196,9 @@ def agents_md(repository: bool = False) -> str:
                     "nearest existing code win over personal preference.",
                     "When choices conflict, pick the option a maintainer of this repo would most likely pick, "
                     "and state the trade-off briefly.",
-                    "In Claude Code, review non-trivial changes with `/simplify` before committing.",
+                    "In Claude Code, review non-trivial changes with `/simplify` before committing. "
+                    "In Grok Build and other agents, review the whole diff yourself and simplify anything "
+                    "that is not needed.",
                 ]
             ),
             "## Documentation\n",

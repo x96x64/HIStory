@@ -36,7 +36,7 @@ python -m venv .venv && .venv/bin/pip install -e '.[dev]'
 - Keep the diff minimal: change only what the task requires; no drive-by refactors, renames, reformatting or rewrapping.
 - Match the surrounding code: naming, structure, error handling, comments and idioms of the nearest existing code win over personal preference.
 - When choices conflict, pick the option a maintainer of this repo would most likely pick, and state the trade-off briefly.
-- In Claude Code, review non-trivial changes with `/simplify` before committing.
+- In Claude Code, review non-trivial changes with `/simplify` before committing. In Grok Build and other agents, review the whole diff yourself and simplify anything that is not needed.
 
 ## Documentation
 
